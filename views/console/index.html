@@ -1,0 +1,912 @@
+<!doctype html>
+<html lang="zh-CN">
+  
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>主动回复 · 控制台</title>
+    
+    <link rel="preload" as="image" type="image/svg+xml" href="./assets/avatar-fallback.svg" />
+    
+    <link rel="preconnect" href="https://p.qlogo.cn" crossorigin />
+    
+    <script src="./skin-boot.js?v=40"></script>
+    <script>
+      (function () {
+        var prefs = window.__AREPLY_UI_PREFS__ || {};
+        var skin = prefs.skin;
+        if (skin !== "lines" && skin !== "lingdong") {
+          // r71：默认界面风格改为「线条」；只有用户显式保存过灵动才沿用灵动。
+          skin = "lines";
+          try {
+            if (localStorage.getItem("areply.skin") === "lingdong") skin = "lingdong";
+          } catch (error) {
+            skin = "lines";
+          }
+        }
+        document.documentElement.dataset.skin = skin;
+        var sidebar = prefs.sidebar;
+        if (sidebar !== "collapsed" && sidebar !== "expanded") {
+          sidebar = "expanded";
+          try {
+            if (localStorage.getItem("areply.sidebar") === "collapsed") sidebar = "collapsed";
+          } catch (error) {
+            sidebar = "expanded";
+          }
+        }
+        document.documentElement.dataset.sidebar = sidebar;
+      })();
+    </script>
+    <link rel="stylesheet" href="./styles.min.css?v=40" />
+    
+    <meta name="areply-lines-css" content="./styles-lines.min.css?v=40" />
+    <script>
+      (function () {
+        if (document.documentElement.dataset.skin !== "lines") return;
+        var meta = document.querySelector('meta[name="areply-lines-css"]');
+        var href = (meta && meta.getAttribute("content")) || "./styles-lines.css";
+        // r70：document.write 让线条样式表参与首绘（异步 link 会先闪默认风格）。
+        document.write(
+          '<link id="skin-lines-css" rel="stylesheet" media="all" href="' +
+            href +
+            '" />'
+        );
+      })();
+    </script>
+  </head>
+  <body>
+    
+    
+    
+    
+    <div id="scrim" class="scrim"></div>
+    
+    <aside inert id="drawer" class="drawer" aria-label="主导航" aria-hidden="true">
+      <div class="drawer-controls">
+        <img class="side-logo" src="./logo.webp" alt="" />
+        <span class="drawer-title drawer-title-lingdong">功能配置</span>
+        <span class="drawer-title drawer-title-lines">Reply&amp;Memory</span>
+        <span class="side-sub">插件控制台</span>
+        <button id="drawer-close" class="drawer-close" type="button" aria-label="关闭导航"><span class="icon icon-close" aria-hidden="true"></span></button>
+      </div>
+
+      <nav class="nav" aria-label="主视图">
+        <button class="nav-item active" data-view="overview"><span class="icon icon-activity" aria-hidden="true"></span><span class="nav-label">状态</span><span class="nav-key">01</span></button>
+        <button class="nav-item" data-view="rag"><span class="icon icon-database" aria-hidden="true"></span><span class="nav-label">记忆</span><span class="nav-key">02</span></button>
+        <button class="nav-item" data-view="blocks"><span class="icon icon-shield" aria-hidden="true"></span><span class="nav-label">屏蔽</span><span class="nav-key">03</span></button>
+        <button class="nav-item" data-view="groups"><span class="icon icon-users" aria-hidden="true"></span><span class="nav-label">群组</span><span class="nav-key">04</span></button>
+        <button class="nav-item" data-view="settings"><span class="icon icon-settings" aria-hidden="true"></span><span class="nav-label">设置</span><span class="nav-key">05</span></button>
+      </nav>
+
+      <div class="drawer-section">
+        <button id="drawer-manage-groups" class="drawer-manage drawer-manage-merged" title="打开群配置页">
+          <span class="drawer-manage-icon"><span class="icon icon-users" aria-hidden="true"></span></span>
+          <span class="drawer-manage-text">
+            <span class="drawer-manage-title">管理全部群</span>
+          </span>
+          <span id="drawer-group-count" class="drawer-count">0</span>
+          <span class="icon drawer-manage-arrow icon-arrow-right" aria-hidden="true"></span>
+        </button>
+        <div id="drawer-groups" class="drawer-groups">
+          <p class="muted small pad">暂无群</p>
+        </div>
+      </div>
+
+      <div class="drawer-foot">
+        <p class="muted small" id="drawer-version">v-</p>
+        <div class="drawer-foot-actions">
+          <button id="drawer-settings" class="drawer-settings" title="直接修改插件全局配置"><span class="icon icon-settings" aria-hidden="true"></span>全局设置</button>
+          <button id="skin-btn" class="drawer-dev skin-btn" type="button" title="界面风格设置：灵动" aria-label="打开界面风格设置，当前灵动"><span class="icon icon-palette" aria-hidden="true"></span></button>
+          <button id="drawer-dev" class="drawer-dev" type="button" title="开发者选项" aria-label="开发者选项"><span class="icon icon-wrench" aria-hidden="true"></span></button>
+        </div>
+      </div>
+    </aside>
+
+    <div id="main-pane" class="app-shell main-pane">
+      
+      <div id="pane-edge" class="pane-edge" aria-hidden="true"></div>
+      
+      <main class="content">
+        
+        <section id="view-overview" class="view active">
+          
+          <div class="hero">
+            <div class="hero-top">
+              <img class="hero-logo" src="./logo.webp" alt="" fetchpriority="high" />
+              <div class="hero-text">
+                <h1>主动回复</h1>
+                <p>Reply&amp;Memory · 群聊主动回复与长期记忆</p>
+              </div>
+              <span id="hero-version" class="hero-chip">v-</span>
+            </div>
+            
+            <div class="hero-health" id="hero-health" data-state="ok">
+              <span class="hero-health-dot" aria-hidden="true"></span>
+              <strong id="hero-health-label">运行状态读取中</strong>
+              <span class="hero-health-detail" id="hero-health-detail">-</span>
+            </div>
+            <div class="hero-stats hero-ops">
+              <div class="hero-stat">
+                <b id="hero-replies">-</b>
+                <span>今日主动回复</span>
+                <em id="hero-replies-sub">-</em>
+              </div>
+              <div class="hero-stat">
+                <b id="hero-recall-hits">-</b>
+                <span>记忆命中</span>
+                <em id="hero-recall-sub">-</em>
+              </div>
+              <div class="hero-stat">
+                <b id="hero-active-groups">-</b>
+                <span>今日活跃群</span>
+                <em id="hero-groups-sub">-</em>
+              </div>
+              <button type="button" class="hero-stat hero-stat-action" id="hero-issues-tile">
+                <b id="hero-issues">-</b>
+                <span>待处理</span>
+                <em id="hero-issues-sub">-</em>
+              </button>
+            </div>
+            <div class="hero-trend" id="hero-trend">
+              <div class="hero-trend-head">
+                <span>近 7 天新增记忆</span>
+                <em id="hero-trend-total">-</em>
+              </div>
+              <div class="hero-trend-bars" id="hero-trend-bars" role="img" aria-label="近 7 天每日新增记忆"></div>
+            </div>
+          </div>
+
+          <div class="section-head">
+            <h2>状态</h2>
+            <p class="muted">当前插件状态与最近活跃群</p>
+          </div>
+          
+          <div class="group-card status-group">
+            <div id="status-grid" class="status-grid rows"></div>
+          </div>
+
+          
+          <section class="group-block">
+            <div class="group-title">
+              <h3>本轮记忆</h3>
+              <span class="muted small">最近一轮对话</span>
+            </div>
+            <div class="group-card">
+              <div id="overview-metrics" class="status-grid rows"></div>
+            </div>
+          </section>
+
+          <section class="group-block">
+            <div class="group-title">
+              <h3>最近有消息的群</h3>
+              <button class="ghost small-btn" id="overview-refresh" aria-label="刷新最近活跃群"><span class="icon icon-refresh" aria-hidden="true"></span>刷新</button>
+            </div>
+            <div class="group-card strip-card">
+              <div class="strip-scroll">
+                <div id="overview-groups" class="group-strip"></div>
+              </div>
+              <div id="overview-groups-empty" class="empty-state hidden">
+                <div class="empty-icon"><span class="icon icon-users" aria-hidden="true"></span></div>
+                <h3>暂无活跃群</h3>
+                <p class="muted">还没有收到过任何群消息，也可以直接去群配置手动输入群号</p>
+                <button type="button" class="primary pill-btn" id="overview-groups-go" aria-label="前往群配置"><span class="icon icon-arrow-right" aria-hidden="true"></span>前往群配置</button>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        
+        <section id="view-groups" class="view">
+          <div class="section-head">
+            <h2>群配置</h2>
+            <p class="muted">为单个群覆盖主动回复、上下文与回复增强设置</p>
+          </div>
+          <div class="groups-layout">
+            <aside class="group-list card">
+              <div class="group-list-head">
+                
+                <label class="search-pill">
+                  <span class="icon icon-search" aria-hidden="true"></span>
+                  <input id="group-search" class="input" type="search" placeholder="搜索群号 / 群名" aria-label="搜索群号或群名" />
+                </label>
+                <button id="groups-refresh" class="icon-btn" type="button" title="刷新群列表" aria-label="刷新群列表"><span class="icon icon-refresh" aria-hidden="true"></span></button>
+              </div>
+              <div class="group-items-scroll">
+                <div id="group-items" class="group-items">
+                  <p class="muted small pad">正在加载…</p>
+                </div>
+              </div>
+            </aside>
+
+            <div class="group-editor">
+              <div id="group-empty" class="empty empty-state">
+                <div class="empty-icon"><span class="icon icon-inbox" aria-hidden="true"></span></div>
+                <h3>选择一个群</h3>
+                <p class="muted">左侧列表会显示 AstrBot 已知的群；也可以直接输入群号手动添加</p>
+                <form id="manual-group-form" class="inline-form">
+                  <input id="manual-group-id" class="input mono" placeholder="填写群号，例如 123456789" aria-label="群号" />
+                  <button type="submit" class="primary pill-btn" aria-label="打开该群配置"><span class="icon icon-arrow-right" aria-hidden="true"></span>打开</button>
+                </form>
+              </div>
+
+              <div id="group-panel" class="hidden">
+                <div class="head-card" id="group-head-card">
+                  <div class="group-panel-head">
+                  
+                  <img id="group-avatar" class="group-avatar" alt="" />
+                  <div class="group-title-block">
+                    <h3 id="group-name">未命名群</h3>
+                    <p id="group-id" class="mono muted small">-</p>
+                  </div>
+                  <div class="panel-actions">
+                    <label class="switch-inline" id="independent-wrap" title="为这个群单独覆盖插件全局配置">
+                      <span class="switch">
+                        <input type="checkbox" id="independent-toggle" />
+                        <span class="slider"></span>
+                      </span>
+                      <span>独立配置</span>
+                    </label>
+                    <button id="save-group" class="primary small-btn pill-btn" title="保存本群的独立配置" aria-label="保存"><span class="icon icon-check" aria-hidden="true"></span></button>
+                    <button id="reset-group" class="ghost small-btn pill-btn" title="把本群配置填回插件默认值（需要先保存）" aria-label="恢复默认"><span class="icon icon-reset" aria-hidden="true"></span></button>
+                  </div>
+                  </div>
+                  <p id="save-hint" class="muted small group-hint"></p>
+                </div>
+                <div class="sticky-head tabs-row">
+                  <div class="seg-wrap">
+                    <div class="tabs seg" id="group-tabs" role="tablist" aria-label="群配置分区">
+                  <button class="tab active" id="gtab-active_reply" data-tab="active_reply" role="tab" aria-controls="gpanel-active_reply" aria-selected="true" tabindex="0" title="概率 / 模型判定、触发积累、黑白名单"><span class="icon icon-message" aria-hidden="true"></span>消息主动回复</button>
+                  <button class="tab" id="gtab-group_context_enhancement" data-tab="group_context_enhancement" role="tab" aria-controls="gpanel-group_context_enhancement" aria-selected="false" tabindex="-1" title="群聊历史记录与注入、图片转述"><span class="icon icon-layers" aria-hidden="true"></span>群聊上下文增强</button>
+                  <button class="tab" id="gtab-group_reply_enhancement" data-tab="group_reply_enhancement" role="tab" aria-controls="gpanel-group_reply_enhancement" aria-selected="false" tabindex="-1" title="React Pattern、角色显示、智能 @ 与引用"><span class="icon icon-sparkles" aria-hidden="true"></span>群聊回复增强</button>
+                  <button class="tab" id="gtab-memory_rag" data-tab="memory_rag" role="tab" aria-controls="gpanel-memory_rag" aria-selected="false" tabindex="-1" title="本群记忆独立设置"><span class="icon icon-database" aria-hidden="true"></span>记忆</button>
+                  <button class="tab" id="gtab-user_block" data-tab="user_block" role="tab" aria-controls="gpanel-user_block" aria-selected="false" tabindex="-1" title="本群单独屏蔽用户"><span class="icon icon-shield" aria-hidden="true"></span>用户屏蔽</button>
+                    </div>
+                  </div>
+                </div>
+
+<div id="group-form" class="form-body"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        
+        <section id="view-rag" class="view">
+          <div class="section-head">
+            <h2>记忆</h2>
+            <p class="muted">浏览、筛选、查看与删除插件写入的长期记忆</p>
+          </div>
+          <div class="panel auto-memory-panel">
+            <div class="auto-memory-head">
+              <div class="auto-memory-title-row">
+                <h3>自动记忆</h3>
+                <div class="auto-memory-actions">
+                  <label class="switch-inline auto-memory-switch" title="开启/关闭自动记忆">
+                    <span class="switch">
+                      <input id="auto-memory-toggle" type="checkbox" role="switch" aria-label="自动记忆开关" />
+                      <span class="slider"></span>
+                    </span>
+                  </label>
+                </div>
+              </div>
+              <p class="muted small">关键词快速通道 + 后台模型抽取，聊天中自动形成长期记忆</p>
+            </div>
+            <div id="auto-memory-body" class="auto-memory-body">
+              <div class="skeleton-auto-row" aria-hidden="true">
+                <span class="skeleton skeleton-line skeleton-line-id"></span>
+                <span class="skeleton skeleton-line skeleton-line-time"></span>
+                <span class="skeleton skeleton-line skeleton-line-scope"></span>
+              </div>
+            </div>
+            <div class="auto-memory-foot">
+              <button id="auto-memory-settings" class="link-btn" type="button">
+                <span class="icon icon-settings" aria-hidden="true"></span>去全局设置中调整
+              </button>
+            </div>
+          </div>
+
+          <div id="rag-stats-card" class="source-card" data-expanded="0">
+            <div class="skeleton-panel-head" aria-hidden="true">
+              <span class="skeleton skeleton-title"></span>
+              <span class="skeleton skeleton-meta"></span>
+            </div>
+          </div>
+          <div id="rag-source-card" class="source-card">
+            <div class="skeleton-panel-head" aria-hidden="true">
+              <span class="skeleton skeleton-title"></span>
+              <span class="skeleton skeleton-meta"></span>
+            </div>
+          </div>
+          <div id="rag-rules" class="rag-rules muted small"></div>
+
+          <section class="group-block rag-list-block">
+            <div class="group-title">
+              <h3>记忆列表</h3>
+              <span class="muted small">点击卡片展开详情</span>
+            </div>
+            <div class="card">
+              <div class="filters rag-filters">
+                <label class="field">
+                  <span>关键词 / ID</span>
+                  <input id="rag-keyword" class="input" placeholder="按内容或 ID 搜索" />
+                </label>
+                <label class="field">
+                  <span>角色 ID</span>
+                  <input id="rag-role" class="input mono" placeholder="可选" />
+                </label>
+                <button id="rag-quick-search" class="icon-btn rag-quick-search" type="button" aria-label="按关键词和角色搜索"><span class="icon icon-search" aria-hidden="true"></span></button>
+              </div>
+              <div class="filter-actions rag-actions">
+                <button id="rag-search" class="primary small-btn rag-filter-main" type="button" title="筛选记忆"><span class="icon icon-funnel" aria-hidden="true"></span><span id="rag-filter-label" class="rag-filter-label">筛选</span></button>
+                <button id="rag-select-btn" class="icon-btn rag-select-toggle" type="button" title="批量选择" aria-label="批量选择" aria-pressed="false"><span class="icon icon-select" aria-hidden="true"></span></button>
+                <button id="rag-archived-btn" class="icon-btn rag-archived-toggle" type="button" title="已归档" aria-label="已归档" aria-pressed="false"><span class="icon icon-archive" aria-hidden="true"></span></button>
+              </div>
+
+              <div id="rag-bulk-bar" class="rag-bulk-bar" hidden>
+                <span id="rag-bulk-count" class="rag-bulk-count">已选 0 条</span>
+                <button id="rag-bulk-archive" class="ghost small-btn" type="button">归档</button>
+                <button id="rag-bulk-delete" class="ghost small-btn danger" type="button">删除</button>
+                <button id="rag-bulk-cancel" class="link-btn" type="button">取消</button>
+              </div>
+
+              <div class="table-wrap rag-table-wrap">
+                <table class="table rag-table" role="table" aria-label="记忆记录">
+                  <thead role="rowgroup">
+                    <tr role="row">
+                      <th class="w-id" role="columnheader">ID</th>
+                      <th class="w-time" role="columnheader">时间</th>
+                      <th class="w-source" role="columnheader">来源</th>
+                      <th class="w-scope" role="columnheader">群范围</th>
+                      <th class="w-toggle" role="columnheader"></th>
+                    </tr>
+                  </thead>
+                  <tbody id="rag-body" role="rowgroup">
+                    <tr><td colspan="5" class="muted center pad">暂无数据</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="pager">
+                <button id="rag-prev" class="ghost small-btn"><span class="icon icon-left" aria-hidden="true"></span>上一页</button>
+                <span id="rag-page-info" class="muted small">第 1 页</span>
+                <button id="rag-next" class="ghost small-btn">下一页<span class="icon icon-right" aria-hidden="true"></span></button>
+                <label class="inline-select">
+                  每页
+                  <select id="rag-page-size">
+                    <option value="10">10</option>
+                    <option value="20" selected>20</option>
+                    <option value="50">50</option>
+                    <option value="100">100</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+          </section>
+
+        </section>
+
+        
+        <section id="view-blocks" class="view">
+          <div class="section-head">
+            <h2>屏蔽设置</h2>
+            <p class="muted">被屏蔽用户的消息会被直接忽略；全局屏蔽覆盖所有群聊与私聊</p>
+          </div>
+
+          <div class="panel">
+            <h3>添加屏蔽</h3>
+            <div class="block-form">
+              <div id="block-user-field">
+                <label class="block-field">
+                  <span>用户 ID</span>
+                  <input id="block-user" class="input mono" placeholder="QQ 号或字母数字" />
+                </label>
+              </div>
+              <label class="block-field">
+                <span>原因</span>
+                <input id="block-reason" class="input" placeholder="例如：广告、刷屏" />
+              </label>
+              <label class="block-field">
+                <span>范围</span>
+                <select id="block-scope" class="input">
+                  <option value="all">全部会话（含私聊）</option>
+                  <option value="group">仅指定群</option>
+                  <option value="umo">整个会话（UMO）</option>
+                </select>
+              </label>
+              <div id="block-group-field" hidden>
+                <label class="block-field">
+                  <span>群号（仅“指定群”时必填）</span>
+                  <input id="block-group" class="input mono" placeholder="例如 123456789" />
+                </label>
+              </div>
+              <div id="block-umo-field" hidden>
+                <label class="block-field">
+                  <span>会话 UMO（仅“整个会话”时必填）</span>
+                  <input id="block-umo" class="input mono" placeholder="平台:GroupMessage:群号" />
+                </label>
+              </div>
+              <label class="block-field">
+                <span>时间</span>
+                <input id="block-duration" class="input mono" value="0" placeholder="0=永久，或 1d2h / 30m" />
+              </label>
+              <button id="block-add" class="primary small-btn" type="button">添加记录</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="block-head">
+              <div>
+                <h3>全局屏蔽</h3>
+                <p class="muted small">默认包含 4 个机器人账号；与插件配置中的「用户屏蔽 → 黑名单列表」保持一致</p>
+              </div>
+              <span id="block-status" class="pill">-</span>
+            </div>
+            <div class="block-toolbar">
+              <input id="block-search" class="input" placeholder="搜索用户 ID 或原因" />
+              <button id="block-toggle" class="ghost small-btn" type="button">展开</button>
+            </div>
+            <div id="block-global-list" class="block-list collapsed" role="list" aria-label="全局屏蔽记录">
+              <p class="muted small pad">加载中…</p>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="block-head">
+              <div>
+                <h3>会话级封禁</h3>
+                <p class="muted small">命中后整个会话（群/私聊）都不再回复，管理员仍可操作</p>
+              </div>
+            </div>
+            <div id="block-umo-ban-list" class="block-list" role="list" aria-label="会话级封禁记录">
+              <p class="muted small pad">加载中…</p>
+            </div>
+          </div>
+        </section>
+
+        
+        <section id="view-settings" class="view">
+          <div class="section-head">
+            <h2>全局设置</h2>
+            <p class="muted">直接修改插件的全局配置，保存后立即生效</p>
+          </div>
+          <div class="group-editor">
+            <div class="head-card">
+              <div class="group-panel-head">
+              <img class="group-avatar logo-48" src="./logo.webp" alt="" />
+              <div class="group-title-block">
+                <h3>插件全局配置</h3>
+                <p class="muted small">群独立配置会覆盖这里的对应项</p>
+              </div>
+              <div class="panel-actions">
+                <button id="save-global" class="primary small-btn pill-btn" title="按 schema 校验并写入 AstrBot 插件配置" aria-label="保存"><span class="icon icon-check" aria-hidden="true"></span></button>
+                <button id="reset-global" class="ghost small-btn pill-btn" title="把全局配置填回插件默认值（需要先保存）" aria-label="恢复默认配置"><span class="icon icon-reset" aria-hidden="true"></span></button>
+              </div>
+              </div>
+              <p id="global-hint" class="muted small group-hint"></p>
+            </div>
+            <div class="sticky-head tabs-row">
+              <div class="seg-wrap">
+                <div class="tabs seg" id="global-tabs" role="tablist" aria-label="全局设置分区"></div>
+              </div>
+            </div>
+
+<div id="global-form" class="form-body">
+              <p class="muted small pad">正在加载配置…</p>
+            </div>
+          </div>
+        </section>
+
+        
+        <section id="view-dev" class="view">
+          <div class="section-head">
+            <h2>开发者选项</h2>
+            <p class="muted">提示词预览、自检与召回调试仅对知道开发者密钥的人开放；记忆修复与版本引导无需密钥。</p>
+          </div>
+          <div id="dev-gate" class="card dev-gate">
+            <label class="field">
+              <span>开发者密钥</span>
+              <input id="dev-key" class="input" type="password" placeholder="请输入开发者密钥" autocomplete="off" autocapitalize="off" spellcheck="false" />
+            </label>
+            <div class="dev-actions">
+              <button id="dev-login" class="primary" type="button"><span class="icon icon-wrench" aria-hidden="true"></span>进入开发者选项</button>
+            </div>
+          </div>
+          <div class="seg-wrap dev-tabs-wrap">
+            <div id="dev-tabs" class="tabs seg" role="tablist" aria-label="开发者选项分区">
+              <button class="tab active" id="devtab-maintenance" data-dev-tab="maintenance" type="button" role="tab" aria-controls="devpanel-maintenance" aria-selected="true" tabindex="0">记忆修复</button>
+              <button class="tab" id="devtab-tour" data-dev-tab="tour" type="button" role="tab" aria-controls="devpanel-tour" aria-selected="false" tabindex="-1">版本引导</button>
+              <button class="tab" id="devtab-debug" data-dev-tab="debug" type="button" role="tab" aria-controls="devpanel-debug" aria-selected="false" tabindex="-1">召回调试</button>
+              <button class="tab" id="devtab-prompts" data-dev-tab="prompts" type="button" role="tab" aria-controls="devpanel-prompts" aria-selected="false" tabindex="-1">提示词</button>
+              <button class="tab" id="devtab-diagnostics" data-dev-tab="diagnostics" type="button" role="tab" aria-controls="devpanel-diagnostics" aria-selected="false" tabindex="-1">自检与诊断</button>
+            </div>
+          </div>
+          <div class="dev-tab-panel" id="devpanel-debug" role="tabpanel" aria-labelledby="devtab-debug" data-dev-panel="debug">
+            <p class="dev-lock-note" data-dev-lock-note>请先在上方输入开发者密钥，解锁后查看召回调试。</p>
+            <div data-dev-auth-content hidden>
+              <div class="group-title tools-title">
+                <h3>召回调试</h3>
+                <span class="muted small">只读，不影响记忆数据</span>
+              </div>
+              
+              <details id="recall-debug" class="panel recall-debug">
+                <summary class="recall-debug-summary">
+                  <span class="recall-debug-title">召回调试</span>
+                  <span class="muted small">用一段文本模拟召回，查看分路候选与过滤原因</span>
+                </summary>
+                <div class="recall-debug-body">
+                  <label class="field">
+                    <span>模拟文本</span>
+                    <textarea id="recall-debug-text" class="input recall-debug-text" rows="3" maxlength="2000" placeholder="例如：上次说的那个方案还记得吗"></textarea>
+                  </label>
+                  <div class="recall-debug-grid">
+                    <label class="field">
+                      <span>会话 scope</span>
+                      <input id="recall-debug-scope" class="input mono" maxlength="200" placeholder="qq:group:123" />
+                    </label>
+                    <label class="field">
+                      <span>发送者</span>
+                      <input id="recall-debug-sender" class="input mono" maxlength="100" placeholder="可选" />
+                    </label>
+                    <label class="field">
+                      <span>记忆类型</span>
+                      <select id="recall-debug-kind" class="input">
+                        <option value="">自动</option>
+                        <option value="fact">事实</option>
+                        <option value="episode">事件</option>
+                        <option value="plan">计划</option>
+                        <option value="preference">偏好</option>
+                        <option value="relation">关系</option>
+                        <option value="experience">经验</option>
+                      </select>
+                    </label>
+                  </div>
+                  <div class="recall-debug-actions">
+                    <button id="recall-debug-run" class="primary small-btn" type="button">模拟召回</button>
+                    <button id="recall-debug-clear" class="ghost small-btn" type="button">清空结果</button>
+                  </div>
+                  <div id="recall-debug-result" class="recall-debug-result muted small">尚未运行。结果只读，不会写入记忆或增加召回计数。</div>
+                </div>
+              </details>
+              
+              <section class="group-block recall-trace-block">
+                <div class="group-title">
+                  <h3>最近召回</h3>
+                  <span class="recall-trace-head">
+                    <span id="recall-trace-meta" class="muted small"></span>
+                    <button id="recall-trace-refresh" class="ghost small-btn" type="button"><span class="icon icon-refresh" aria-hidden="true"></span>刷新</button>
+                  </span>
+                </div>
+                <div id="recall-trace-list" class="recall-trace-list">
+                  <p class="muted small pad">展开「召回调试」或点击刷新加载最近召回记录</p>
+                </div>
+                   </section>
+            </div>
+          </div>
+          <div class="dev-tab-panel" id="devpanel-prompts" role="tabpanel" aria-labelledby="devtab-prompts" data-dev-panel="prompts">
+            <p class="dev-lock-note" data-dev-lock-note>请先在上方输入开发者密钥，解锁后查看提示词。</p>
+            <div data-dev-auth-content hidden>
+              <div class="card dev-tools-panel">
+                <h3>提示词</h3>
+                <div class="dev-actions">
+                  <button id="dev-prompt" class="ghost" type="button"><span class="icon icon-eye" aria-hidden="true"></span>提示词预览</button>
+                </div>
+                <div class="dev-prompts">
+                  <h4>抽取提示词补充层</h4>
+                  <p class="muted small">留空表示使用默认补充层。</p>
+                  <label class="field">
+                    <span>群聊抽取提示词</span>
+                    <textarea id="dev-prompt-group" class="input dev-textarea" rows="6" spellcheck="false" placeholder="留空使用默认补充层"></textarea>
+                  </label>
+                  <label class="field">
+                    <span>私聊抽取提示词</span>
+                    <textarea id="dev-prompt-private" class="input dev-textarea" rows="6" spellcheck="false" placeholder="留空使用默认补充层"></textarea>
+                  </label>
+                  <label class="field">
+                    <span>模型判定提示词</span>
+                    <textarea id="dev-model-choice-prompt" class="input dev-textarea" rows="8" spellcheck="false" placeholder="留空使用内置默认；支持 {stack_size}、{messages}、{history_count}、{history_context}、{persona_name}、{persona_mask}"></textarea>
+                  </label>
+                  <p class="muted small">模型判定提示词仅开发者选项可改；留空恢复内置默认。</p>
+                  <div class="dev-actions">
+                    <button id="dev-prompt-save" class="primary" type="button"><span class="icon icon-check" aria-hidden="true"></span>保存提示词</button>
+                  </div>
+                </div>
+                <p class="muted small dev-hint">每次进入都需重新输入密钥；令牌 30 分钟有效</p>
+              </div>
+            </div>
+          </div>
+          <div class="dev-tab-panel" id="devpanel-diagnostics" role="tabpanel" aria-labelledby="devtab-diagnostics" data-dev-panel="diagnostics">
+            <p class="dev-lock-note" data-dev-lock-note>请先在上方输入开发者密钥，解锁后查看自检与诊断。</p>
+            <div data-dev-auth-content hidden>
+              <div class="card dev-tools-panel">
+                <h3>自检与诊断</h3>
+                <div class="dev-actions">
+                  <button id="dev-selftest" class="ghost" type="button"><span class="icon icon-shield" aria-hidden="true"></span>自检</button>
+                  <label class="filter-review-row dev-deep-selftest">深度自检
+                    <span class="switch">
+                      <input id="dev-selftest-deep" type="checkbox" />
+                      <span class="slider"></span>
+                    </span>
+                  </label>
+                  <button id="dev-diag" class="ghost" type="button"><span class="icon icon-eye" aria-hidden="true"></span>界面诊断</button>
+                  <button id="dev-logout" class="ghost" type="button"><span class="icon icon-close" aria-hidden="true"></span>退出开发者选项</button>
+                </div>
+                <p class="muted small dev-hint">每次进入都需重新输入密钥；令牌 30 分钟有效</p>
+              </div>
+            </div>
+          </div>
+          <div class="dev-tab-panel active" id="devpanel-maintenance" role="tabpanel" aria-labelledby="devtab-maintenance" data-dev-panel="maintenance">
+            <div class="card dev-gate">
+              <h3>记忆修复</h3>
+              <p class="muted small">扫描分类与群身份：先用规则初筛、再用已配置模型复核可疑分类，把误标为「事实」的事件/计划/偏好/关系改判，并按新类型重算有效期；同时从原始消息修复群主/群管等身份；仅处理未归档且有原始消息的记录。无需开发者密钥。</p>
+              <div class="dev-actions repair-actions">
+                <button id="dev-memory-repair" class="ghost" type="button"><span class="icon icon-wrench" aria-hidden="true"></span>扫描并修复记忆</button>
+                <button id="dev-memory-repair-settings" class="icon-btn repair-settings-btn" type="button" title="记忆修复设置" aria-label="记忆修复设置"><span class="icon icon-settings" aria-hidden="true"></span></button>
+              </div>
+            </div>
+            <div data-dev-auth-content hidden>
+              <div class="dev-prompts">
+                <h4>记忆引擎（开发者）</h4>
+                <p class="muted small">只读状态与手动回填。回填前建议先勾选 dry-run 预演，确认数量后再正式写入。</p>
+                <div class="dev-actions">
+                  <button id="dev-engine-refresh" class="ghost" type="button"><span class="icon icon-refresh" aria-hidden="true"></span>刷新引擎状态</button>
+                  <label class="filter-review-row">dry-run 预演
+                    <span class="switch">
+                      <input id="dev-backfill-dry-run" type="checkbox" checked />
+                      <span class="slider"></span>
+                    </span>
+                  </label>
+                  <button id="dev-atom-backfill" class="ghost" type="button"><span class="icon icon-database" aria-hidden="true"></span>历史回填</button>
+                </div>
+                <pre id="dev-engine-status" class="muted small dev-engine-status">尚未加载。</pre>
+              </div>
+            </div>
+          </div>
+          <div class="dev-tab-panel" id="devpanel-tour" role="tabpanel" aria-labelledby="devtab-tour" data-dev-panel="tour">
+            <div class="card dev-gate">
+              <h3>版本引导</h3>
+              <p class="muted small">最新版本会自动显示最新一次引导；也可以单独重看历史版本。</p>
+              <div class="dev-actions tour-replay-actions">
+                <button id="dev-tour-replay" class="ghost" type="button"><span class="icon icon-eye" aria-hidden="true"></span>重现 v1.1.0 引导</button>
+                <button id="dev-tour-replay-beta6" class="ghost" type="button"><span class="icon icon-eye" aria-hidden="true"></span>重现 v1.1.0-beta6 引导</button>
+                <button id="dev-tour-replay-beta5" class="ghost" type="button"><span class="icon icon-eye" aria-hidden="true"></span>重现 v1.1.0-beta5 引导</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      
+      <div class="top-fade" aria-hidden="true"></div>
+      <div class="pane-veil" aria-hidden="true"></div>
+    </div>
+
+    
+    <nav class="bottom-tabs" aria-label="底部导航">
+      <button class="bt-tab active" type="button" data-target="overview"><span class="icon icon-activity" aria-hidden="true"></span><span class="bt-label">状态</span></button>
+      <button class="bt-tab" type="button" data-target="rag"><span class="icon icon-database" aria-hidden="true"></span><span class="bt-label">记忆</span></button>
+      <button class="bt-tab" type="button" data-target="blocks"><span class="icon icon-shield" aria-hidden="true"></span><span class="bt-label">屏蔽</span></button>
+      <button class="bt-tab" type="button" data-target="groups"><span class="icon icon-users" aria-hidden="true"></span><span class="bt-label">群组</span></button>
+      <button class="bt-tab" type="button" data-target="settings"><span class="icon icon-settings" aria-hidden="true"></span><span class="bt-label">设置</span></button>
+    </nav>
+
+    
+    <div id="scroll-spacer" class="scroll-spacer" aria-hidden="true"></div>
+
+    
+    <div class="floating-controls">
+      <button id="menu-btn" class="menu-capsule" aria-label="打开菜单" aria-expanded="false">
+        <span class="menu-capsule-icon" aria-hidden="true"><span id="menu-icon" class="icon icon-menu"></span></span>
+        <span id="brand-sub" class="menu-capsule-label">Reply&amp;Memory</span>
+      </button>
+      <span id="ar-view-title" class="topbar-title" aria-hidden="true"></span>
+      <div id="group-mini-head" class="group-mini-head" aria-hidden="true">
+        <img id="group-mini-avatar" class="group-mini-avatar" alt="" />
+        <span class="group-mini-text">
+          <b id="group-mini-name">未命名群</b>
+          <span id="group-mini-id">-</span>
+        </span>
+      </div>
+      <div class="topbar-right">
+        <button id="theme-btn" class="theme-btn" type="button" title="主题：跟随面板" aria-label="切换主题">
+          <span id="theme-icon" class="icon icon-theme-system" aria-hidden="true"></span>
+        </button>
+        <span id="theme-chip" class="chip">跟随面板</span>
+      </div>
+    </div>
+
+    
+    <aside inert id="detail" class="detail" aria-hidden="true">
+      <div class="detail-controls">
+        <span class="detail-title" id="detail-title">记忆详情</span>
+      </div>
+      <div id="detail-body" class="detail-body"></div>
+    </aside>
+
+    <div id="repair-settings-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="repair-settings-title" aria-hidden="true" inert>
+      <div class="modal-card">
+        <h3 id="repair-settings-title">记忆修复设置</h3>
+        <div class="filter-form">
+          <label>修复置信度阈值
+            <input id="repair-confidence" class="input" type="range" min="0.5" max="0.90" step="0.05" />
+            <span id="repair-confidence-value" class="muted small">0.80</span>
+          </label>
+          <label class="filter-review-row">允许反向修复
+            <span class="switch">
+              <input id="repair-reverse" type="checkbox" />
+              <span class="slider"></span>
+            </span>
+          </label>
+          <p class="muted small">批量修复只应用达到该置信度的分类结果；反向修复允许高置信度地把非 fact 类型改判。</p>
+        </div>
+        <div class="modal-actions">
+          <button id="repair-settings-cancel" class="ghost" type="button">取消</button>
+          <button id="repair-settings-save" class="primary" type="button">保存</button>
+        </div>
+      </div>
+    </div>
+    <div id="filter-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="filter-modal-title" aria-hidden="true" inert>
+      <div class="modal-card">
+        <div class="modal-head">
+          <h3 id="filter-modal-title">筛选记忆</h3>
+          <button id="filter-close" class="icon-btn modal-close" type="button" aria-label="关闭筛选"><span class="icon icon-close" aria-hidden="true"></span></button>
+        </div>
+        <div class="filter-body">
+          <div class="filter-form">
+            <label>记忆来源
+              <select id="filter-type" class="input">
+                <option value="">全部来源</option>
+                <option value="personal">个人</option>
+                <option value="group">群聊</option>
+                <option value="private">私聊</option>
+                <option value="unknown">未知</option>
+              </select>
+            </label>
+            <label>记忆类型
+              <select id="filter-kind" class="input">
+                <option value="">全部类型</option>
+                <option value="fact">事实</option>
+                <option value="episode">事件</option>
+                <option value="plan">计划</option>
+                <option value="preference">偏好</option>
+                <option value="relation">关系</option>
+                <option value="experience">经验</option>
+              </select>
+            </label>
+            <label class="filter-review-row">只看待复核
+              <span class="switch">
+                <input id="filter-review" type="checkbox" />
+                <span class="slider"></span>
+              </span>
+            </label>
+          </div>
+          <details class="filter-advanced">
+            <summary>更多筛选（群范围 / 身份 / 生命周期 / 可见范围 / 质量）</summary>
+            <div class="filter-form">
+              <label>群范围
+                <select id="filter-scope" class="input"></select>
+              </label>
+              <label>参与者身份
+                <select id="filter-identity" class="input">
+                  <option value="">全部参与者身份</option>
+                  <option value="owner">所有者</option>
+                  <option value="group_owner">群主</option>
+                  <option value="group_admin">群管理</option>
+                  <option value="member">群成员</option>
+                </select>
+              </label>
+              <label>生命周期
+                <select id="filter-lifecycle" class="input">
+                  <option value="">全部生命周期</option>
+                  <option value="expiring">即将过期（7 天内）</option>
+                  <option value="expired">已过期未归档</option>
+                  <option value="stale">低价值将归档</option>
+                  <option value="cold">长期未访问</option>
+                </select>
+              </label>
+              <label>可见范围
+                <select id="filter-origin" class="input">
+                  <option value="">全部可见范围</option>
+                  <option value="global">全局</option>
+                  <option value="private">私聊</option>
+                  <option value="cross_group">跨群参与者</option>
+                  <option value="session">本会话</option>
+                </select>
+              </label>
+              <label>记忆质量
+                <select id="filter-quality" class="input">
+                  <option value="">全部质量</option>
+                  <option value="low">低质量</option>
+                </select>
+              </label>
+            </div>
+          </details>
+        </div>
+        <div class="modal-actions">
+          <button id="filter-cancel" class="ghost" type="button">取消</button>
+          <button id="filter-clear" class="ghost" type="button">清空</button>
+          <button id="filter-apply" class="primary" type="button">应用</button>
+        </div>
+      </div>
+    </div>
+
+    
+    <div id="ui-diag" class="modal ui-diag" role="dialog" aria-modal="true" aria-labelledby="ui-diag-title" aria-hidden="true" inert>
+      <div class="modal-card ui-diag-card">
+        <h3 id="ui-diag-title">界面诊断</h3>
+        <p class="muted small">复现「点不动/点击偏移」后截图本面板。重新打开：开发者选项 →「界面诊断」。</p>
+        <pre id="ui-diag-text" class="ui-diag-text mono"></pre>
+        <div class="modal-actions">
+          <button id="ui-diag-close" class="ghost" type="button">关闭</button>
+          <button id="ui-diag-recover" class="primary" type="button">强制恢复界面</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="snackbar" class="snackbar" role="status">
+      <span id="snackbar-text"></span>
+      <button id="snackbar-undo" class="link-btn" type="button">撤销</button>
+      <div class="snackbar-progress"><i id="snackbar-bar"></i></div>
+    </div>
+
+    
+    <div id="skin-modal" class="modal skin-modal" role="dialog" aria-modal="true" aria-labelledby="skin-modal-title" aria-hidden="true" inert>
+      <div class="modal-card skin-card">
+        <div class="modal-head">
+          <h3 id="skin-modal-title">界面风格</h3>
+          <button id="skin-modal-close" class="icon-btn modal-close" type="button" aria-label="关闭界面风格"><span class="icon icon-close" aria-hidden="true"></span></button>
+        </div>
+        <p class="skin-intro">选择控制台外观，保存后立即生效。偏好保存到插件数据，刷新或换浏览器后仍生效。</p>
+        <div id="skin-options" class="skin-options" role="radiogroup" aria-label="界面风格">
+          <button class="skin-option" type="button" role="radio" aria-checked="false" data-skin-choice="lingdong">
+            <span class="skin-radio" aria-hidden="true"></span>
+            <span class="skin-option-body">
+              <span class="skin-option-head"><span class="skin-option-name">灵动</span><span class="skin-option-state" hidden>使用中</span></span>
+              <span class="skin-option-desc">生动交互：更好的质感、推挤抽屉与完整动效反馈，但会增加性能负担</span>
+            </span>
+          </button>
+          <button class="skin-option" type="button" role="radio" aria-checked="true" data-skin-choice="lines">
+            <span class="skin-radio" aria-hidden="true"></span>
+            <span class="skin-option-body">
+              <span class="skin-option-head"><span class="skin-option-name">线条</span><span class="skin-option-state" hidden>使用中</span></span>
+              <span class="skin-option-desc">流畅简约：无动效、硬边直角与简洁外观，带来更好的性能表现</span>
+            </span>
+          </button>
+        </div>
+        <p class="skin-footnote">切换只改变外观，当前页面与数据不会丢失；取消不会保存本次选择。</p>
+        <div class="modal-actions">
+          <button id="skin-modal-cancel" class="ghost" type="button">取消</button>
+          <button id="skin-modal-save" class="primary" type="button" disabled>保存</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-text" aria-hidden="true" inert>
+      <div class="modal-card">
+        <p id="modal-text"></p>
+        <div class="modal-actions">
+          <button id="modal-cancel" class="ghost"><span class="icon icon-close" aria-hidden="true"></span>取消</button>
+          <button id="modal-ok" class="primary"><span class="icon icon-check" aria-hidden="true"></span>确定</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <div id="tour-root" class="tour-root" hidden aria-hidden="true">
+      <div id="tour-spot" class="tour-spot" aria-hidden="true"></div>
+      <div id="tour-hit" class="tour-hit" aria-hidden="true"></div>
+      <section id="tour-pop" class="tour-pop" role="dialog" aria-modal="true" aria-labelledby="tour-title">
+        <span id="tour-step" class="tour-step"></span>
+        <h3 id="tour-title"></h3>
+        <p id="tour-text"></p>
+        <div class="tour-actions">
+          <button id="tour-next" class="primary" type="button">下一步</button>
+        </div>
+      </section>
+    </div>
+    
+    
+    <script defer src="./app.min.js?v=40"></script>
+  </body>
+</html>

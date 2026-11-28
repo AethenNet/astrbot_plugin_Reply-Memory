@@ -1,0 +1,16 @@
+name: astrbot_plugin_active_reply
+display_name: 主动回复与记忆(Reply & Memory)
+desc: 面向群聊的主动回复与长期记忆插件：概率或模型判定主动开口，记录群聊上下文并智能 @、引用；两层长期记忆配语义 RAG 检索与可视化控制台；另有联网搜索、图片理解、用户屏蔽/豁免与每日备份。
+short_desc: 主动回复 + 长期记忆：让 Bot 自己决定何时开口、@ 谁，并记住该记的事。
+author: Dew
+repo: https://github.com/AethenNet/astrbot_plugin_Reply-Memory
+version: 1.1.0
+category: ai_context
+tags:
+  - 主动回复
+  - 记忆
+  - RAG
+  - AI
+support_platforms:
+  - aiocqhttp
+astrbot_version: ">=4.29.0"

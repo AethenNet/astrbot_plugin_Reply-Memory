@@ -1,0 +1,1622 @@
+{
+  "active_reply": {
+    "description": "消息主动回复",
+    "hint": "主动回复群聊中的用户消息。开启「群聊回复增强 -> React Pattern」后可获得更完整的上下文与智能 @ 效果",
+    "type": "object",
+    "items": {
+      "enable": {
+        "description": "启用",
+        "hint": "开启后 Bot 会在群聊中自行判断是否回复，无需被 @",
+        "type": "bool",
+        "default": false
+      },
+      "mode": {
+        "description": "回复方式",
+        "hint": "probability：按概率回复；model_choice：由模型判定是否回复",
+        "type": "string",
+        "options": [
+          "probability",
+          "model_choice"
+        ],
+        "labels": [
+          "概率",
+          "模型判定"
+        ],
+        "default": "probability"
+      },
+      "possibility": {
+        "description": "回复概率",
+        "hint": "当回复方式选择为 probability 时显示。每条消息按该概率触发一次主动回复",
+        "type": "float",
+        "slider": {
+          "min": 0.05,
+          "max": 1,
+          "step": 0.01
+        },
+        "condition": {
+          "mode": "probability"
+        },
+        "default": 0.1
+      },
+      "model_history_messages": {
+        "description": "模型判定消息附带",
+        "hint": "当回复方式选择为 model_choice 时显示。判定时附带的额外历史消息条数（0 表示不附带额外消息）",
+        "type": "int",
+        "slider": {
+          "min": 0,
+          "max": 100,
+          "step": 1
+        },
+        "condition": {
+          "mode": "model_choice"
+        },
+        "default": 0
+      },
+      "model_stack_size": {
+        "description": "模型触发栈长度",
+        "hint": "当回复方式选择为 model_choice 时显示。累计到该条数后触发一次模型判定（随后清空栈）；与「模型判定消息附带」的额外历史分开，默认 8 条",
+        "type": "int",
+        "slider": {
+          "min": 2,
+          "max": 30,
+          "step": 1
+        },
+        "condition": {
+          "mode": "model_choice"
+        },
+        "default": 8
+      },
+      "model_choice_provider_id": {
+        "description": "模型判定提供商",
+        "hint": "当回复方式选择为 model_choice 时显示。用于“是否主动回复”判定，留空使用当前会话默认提供商",
+        "type": "string",
+        "_special": "select_provider",
+        "condition": {
+          "mode": "model_choice"
+        },
+        "default": ""
+      },
+      "trigger_threshold": {
+        "description": "回复触发积累",
+        "hint": "仅 probability 模式有效：累计消息达到该条数后强制回复一次，随后清空积累",
+        "type": "int",
+        "slider": {
+          "min": 2,
+          "max": 50,
+          "step": 1
+        },
+        "default": 10,
+        "condition": {
+          "mode": "probability"
+        }
+      },
+      "list_mode": {
+        "description": "禁用名单",
+        "hint": "选择使用黑名单还是白名单来控制主动回复生效的群",
+        "type": "string",
+        "options": [
+          "blacklist",
+          "whitelist"
+        ],
+        "labels": [
+          "黑名单",
+          "白名单"
+        ],
+        "default": "blacklist"
+      },
+      "blacklist": {
+        "description": "黑名单",
+        "hint": "填写 QQ 群号，主动回复功能不会在这些群内生效",
+        "type": "list",
+        "condition": {
+          "list_mode": "blacklist"
+        },
+        "default": []
+      },
+      "whitelist": {
+        "description": "白名单",
+        "hint": "填写 QQ 群号，主动回复功能只会在这些群内生效",
+        "type": "list",
+        "condition": {
+          "list_mode": "whitelist"
+        },
+        "default": []
+      }
+    },
+    "invisible": true
+  },
+  "group_context_enhancement": {
+    "description": "群聊上下文增强",
+    "hint": "以增强格式记录群聊消息并注入 LLM 上下文，为主动回复与智能回复提供依据",
+    "type": "object",
+    "items": {
+      "enable": {
+        "description": "启用",
+        "hint": "开启后记录群聊历史并在对话时注入，建议关闭 AstrBot 内置的群聊上下文感知以避免重复注入",
+        "type": "bool",
+        "default": true
+      },
+      "max_messages": {
+        "description": "会话消息上限",
+        "hint": "每个会话保留的最大历史消息条数，超出后丢弃最早的消息；每轮都会注入，过大将显著增加 token 与延迟",
+        "type": "int",
+        "slider": {
+          "min": 10,
+          "max": 1000,
+          "step": 10
+        },
+        "default": 200
+      },
+      "history_max_chars": {
+        "description": "历史字数上限",
+        "hint": "注入模型的群聊历史总字数上限，超出时从最早的消息开始丢弃",
+        "type": "int",
+        "slider": {
+          "min": 500,
+          "max": 20000,
+          "step": 500
+        },
+        "default": 5000
+      },
+      "include_sender_id": {
+        "description": "包含用户信息",
+        "hint": "在历史消息格式中写入发送者用户 ID，智能回复 @ 用户时依赖该 ID",
+        "type": "bool",
+        "default": true
+      },
+      "include_role_tag": {
+        "description": "包含标签",
+        "hint": "在历史消息格式中写入 admin/member 角色标记（基于 AstrBot 管理员列表）",
+        "type": "bool",
+        "default": true
+      },
+      "image_caption": {
+        "description": "图片转述",
+        "hint": "当对话模型不支持图片输入时，调用图片转述模型来获得图片描述。留空代表不使用，需要关闭AstrBot内置图片转述。",
+        "type": "bool",
+        "default": false
+      },
+      "image_caption_provider_id": {
+        "description": "图片转述提供商",
+        "hint": "用于图片转述的 LLM 提供商 ID，留空使用默认提供商",
+        "type": "string",
+        "_special": "select_provider",
+        "default": ""
+      },
+      "image_caption_prompt": {
+        "description": "图片转述文本",
+        "hint": "发送给图片转述模型的提示词",
+        "type": "text",
+        "default": "Please describe the image using Chinese."
+      }
+    },
+    "invisible": true
+  },
+  "group_reply_enhancement": {
+    "description": "群聊回复增强",
+    "hint": "React Pattern 开启后，群聊上下文与回复增强会加强主动回复能力；关闭时本区块不生效",
+    "type": "object",
+    "items": {
+      "react_pattern": {
+        "description": "React Pattern",
+        "hint": "开启后群聊上下文增强与群聊回复增强会以 React 方式加强主动回复能力，关闭不影响主动回复",
+        "type": "bool",
+        "default": true
+      },
+      "role_display": {
+        "description": "用户角色显示",
+        "hint": "在 system_reminder 中注入用户角色（admin/member），需开启 AstrBot 内置用户识别",
+        "type": "bool",
+        "default": true
+      },
+      "smart_reply": {
+        "description": "智能回复",
+        "hint": "开启后 LLM 会根据需求引用对应消息并在回复中 @ 相关用户，解析 <mention id=\"用户ID\"/> 与 <quote id=\"消息ID\"/> 并转换为平台消息组件",
+        "type": "bool",
+        "default": true
+      },
+      "user_block": {
+        "description": "用户屏蔽",
+        "hint": "作用于全局：列表中的用户消息会被直接忽略。群级单独屏蔽可在插件页面「屏蔽设置」中配置",
+        "type": "object",
+        "items": {
+          "enable": {
+            "description": "启用",
+            "hint": "关闭后整个用户屏蔽区块不生效（页面与指令添加的记录仍会保留）",
+            "type": "bool",
+            "default": true
+          },
+          "blacklist": {
+            "description": "用户黑名单",
+            "hint": "填写 QQ 号，列表内用户的消息会被直接忽略；默认屏蔽 AstrBot 内置的 4 个官方/管家账号（2854196310、2854197266、3889239358、3889001246），留空表示不额外屏蔽",
+            "type": "list",
+            "default": [
+              "2854196310",
+              "2854197266",
+              "3889239358",
+              "3889001246"
+            ]
+          },
+          "block_hint": {
+            "description": "屏蔽提示",
+            "hint": "开启后被屏蔽的用户 @ 机器人或使用指令时，插件会回复一条被屏蔽提示",
+            "type": "bool",
+            "default": false
+          }
+        }
+      }
+    },
+    "invisible": true
+  },
+  "web_search": {
+    "description": "联网搜索",
+    "hint": "为模型提供 grok_web_search 工具，用于实时检索外部信息。仅使用指定 provider，不跟随当前会话 provider",
+    "type": "object",
+    "items": {
+      "enable": {
+        "description": "启用",
+        "hint": "开启后注册并允许调用 grok_web_search",
+        "type": "bool",
+        "default": false
+      },
+      "provider_id": {
+        "description": "搜索提供商 ID",
+        "hint": "用于执行联网搜索的 provider ID，留空时工具会报错并拒绝调用",
+        "type": "string",
+        "_special": "select_provider",
+        "default": ""
+      },
+      "system_prompt": {
+        "description": "搜索系统提示词",
+        "hint": "用于约束搜索结果输出格式（默认要求返回 JSON）",
+        "type": "text",
+        "default": "You are a web research assistant. Use live web search/browsing when answering. Return ONLY a single JSON object with keys: content (string), sources (array of objects with url/title/snippet when possible). Keep content concise and evidence-backed. IMPORTANT: Do NOT use Markdown formatting in the content field - use plain text only."
+      },
+      "timeout_sec": {
+        "description": "搜索超时(秒)",
+        "hint": "单次搜索调用最大等待时间",
+        "type": "float",
+        "slider": {
+          "min": 30,
+          "max": 180,
+          "step": 5
+        },
+        "default": 60
+      },
+      "request_mode": {
+        "description": "请求模式",
+        "hint": "auto 模式会先尝试 responses，失败后回退 chat_completions",
+        "type": "string",
+        "options": [
+          "auto",
+          "responses",
+          "chat_completions"
+        ],
+        "labels": [
+          "自动",
+          "Responses",
+          "Chat Completions"
+        ],
+        "default": "auto"
+      },
+      "base_url_override": {
+        "description": "Base URL 覆盖",
+        "hint": "可选。留空时使用 provider 的 api_base；填写后仅 grok_web_search 使用该 base",
+        "type": "string",
+        "default": ""
+      },
+      "show_sources": {
+        "description": "输出来源",
+        "hint": "开启后在工具返回中附带来源 URL",
+        "type": "bool",
+        "default": false
+      },
+      "max_sources": {
+        "description": "最多来源条数",
+        "hint": "show_sources=true 时生效",
+        "type": "int",
+        "slider": {
+          "min": 1,
+          "max": 20,
+          "step": 1
+        },
+        "default": 5
+      }
+    },
+    "invisible": true
+  },
+  "memory_rag": {
+    "description": "记忆 RAG",
+    "hint": "本页仅保留 Embedding Provider ID 与记忆抽取模型；其余记忆配置请前往插件控制台页面修改。",
+    "type": "object",
+    "items": {
+      "memory_control": {
+        "description": "记忆控制",
+        "hint": "记忆 RAG 总开关；关闭后本区块所有选项均不生效",
+        "type": "object",
+        "items": {
+          "enable": {
+            "description": "启用",
+            "hint": "记忆 RAG 总开关，默认关闭；开启后记忆生成、注入与评估才会运行",
+            "type": "bool",
+            "default": false,
+            "invisible": true
+          },
+          "embedding_provider_id": {
+            "description": "Embedding Provider ID",
+            "hint": "用于记忆向量化的 Embedding 提供商，留空时自动使用第一个可用的 embedding provider",
+            "type": "string",
+            "default": "",
+            "_special": "select_provider:embedding"
+          },
+          "auto_extract_provider_id": {
+            "description": "记忆抽取模型",
+            "hint": "用于后台记忆抽取的对话模型，留空时跟随当前会话模型；建议选便宜的小模型",
+            "type": "string",
+            "default": "",
+            "_special": "select_provider"
+          },
+          "cross_group_personal": {
+            "description": "跨群仅本人记忆",
+            "hint": "开启后，别的群/全局记忆只有你参与过才会被召回；关闭则只在当前群内检索",
+            "type": "bool",
+            "default": true,
+            "invisible": true
+          },
+          "cross_group_private": {
+            "description": "私聊记忆可跨群",
+            "hint": "开启后，你参与过的私聊记忆也可能出现在群里；默认关闭，避免私聊内容外泄",
+            "type": "bool",
+            "default": false,
+            "invisible": true
+          }
+        }
+      },
+      "memory_generation": {
+        "description": "记忆生成",
+        "hint": "控制自动记忆的触发、频率与过滤阈值",
+        "type": "object",
+        "items": {
+          "auto_extract_enable": {
+            "description": "自动产生记忆",
+            "hint": "开启后关键词与后台抽取会自动写入记忆",
+            "type": "bool",
+            "default": true
+          },
+          "memory_batch_messages": {
+            "description": "累计消息记忆",
+            "hint": "未总结消息达到该条数、且抽取间隔冷却结束后，把积压的消息一次性总结；空档期由“对话间隔切窗”兜底",
+            "type": "int",
+            "slider": {
+              "min": 10,
+              "max": 100,
+              "step": 1
+            },
+            "default": 50
+          },
+          "auto_extract_interval_minutes": {
+            "description": "抽取间隔（分钟）",
+            "hint": "两次抽取之间的最小间隔",
+            "type": "int",
+            "slider": {
+              "min": 1,
+              "max": 120,
+              "step": 1
+            },
+            "default": 10
+          },
+          "private_extract_every_n": {
+            "description": "私聊抽取频率（条）",
+            "hint": "与机器人私聊时每累计多少条消息总结一次",
+            "type": "int",
+            "slider": {
+              "min": 3,
+              "max": 100,
+              "step": 1
+            },
+            "default": 10
+          },
+          "private_keyword_scope": {
+            "description": "私聊关键词记忆作用域",
+            "hint": "私聊里说「记住…」触发关键词写入时使用的记忆作用域：global 写入全局层，本人在其他会话也能召回（默认）；private 只写入本人私聊层，仅该私聊可见；非法值回退 global",
+            "type": "string",
+            "options": [
+              "private",
+              "global"
+            ],
+            "labels": [
+              "仅私聊",
+              "全局"
+            ],
+            "default": "global"
+          },
+          "auto_extract_min_confidence": {
+            "description": "最低置信度",
+            "hint": "低于该值的候选记忆会被丢弃；按五档标准，日常讨论通常为 0.50-0.60，简单闲聊为 0.30-0.40。默认 0.25 可保留大多数闲聊和讨论",
+            "type": "float",
+            "slider": {
+              "min": 0,
+              "max": 1,
+              "step": 0.05
+            },
+            "default": 0.25
+          },
+          "memory_low_quality_confidence": {
+            "description": "低质量置信度阈值",
+            "hint": "抽取出的记忆置信度低于该值、或类型待复核时标记为低质量：召回排序降权、不占近期补位、巩固时跳过；默认 0.5，范围 0–1",
+            "type": "float",
+            "slider": {
+              "min": 0,
+              "max": 1,
+              "step": 0.05
+            },
+            "default": 0.5
+          },
+          "auto_extract_scope": {
+            "description": "记忆作用域",
+            "hint": "自动：本群 + 全局 + 本人参与过的跨群记忆；仅全局：只查全局层（仍限本人参与）；仅本群：严格隔离",
+            "type": "string",
+            "options": [
+              "group_first",
+              "global",
+              "group"
+            ],
+            "labels": [
+              "自动",
+              "仅全局",
+              "仅本群"
+            ],
+            "default": "group_first"
+          },
+          "memory_extract_max_chars": {
+            "description": "抽取输入字数上限",
+            "hint": "单次送入模型的最大字数；5000 字约等于 50 条短消息，积压超过上限时会从最早开始连续分几次总结，不丢消息",
+            "type": "int",
+            "slider": {
+              "min": 500,
+              "max": 10000,
+              "step": 250
+            },
+            "default": 6000
+          },
+          "memory_extract_min_substance_chars": {
+            "description": "无实质内容过滤字数",
+            "hint": "整窗去掉图片/表情/引用/链接后，实质文字（中日韩文字、字母、数字）少于该值时跳过抽取，避免只有图片和表情的窗口生成记忆；0 表示关闭",
+            "type": "int",
+            "slider": {
+              "min": 0,
+              "max": 100,
+              "step": 1
+            },
+            "default": 8
+          },
+          "memory_max_participants": {
+            "description": "单条记忆参与者上限",
+            "hint": "一条记忆最多关联多少名窗口内的真实发言者；多人窗口会依次按模型结论、昵称、证据与发言顺序补齐参与者",
+            "type": "int",
+            "slider": {
+              "min": 1,
+              "max": 30,
+              "step": 1
+            },
+            "default": 10
+          },
+          "memory_multi_atom": {
+            "description": "多条原子记忆",
+            "hint": "开启后一次抽取可产出 1-3 条独立记忆（各自带类型、实体、有效期），记忆更准但写入条数更多",
+            "type": "bool",
+            "default": true
+          },
+          "memory_atom_max_items": {
+            "description": "单次最多条数",
+            "hint": "开启多条原子记忆时，单个对话窗口最多写入几条",
+            "type": "int",
+            "slider": {
+              "min": 1,
+              "max": 5,
+              "step": 1
+            },
+            "default": 3
+          },
+          "memory_kind_classifier": {
+            "description": "分类复核模型",
+            "hint": "抽取类型不确定时再调用一次模型，按内容、证据和最近聊天上下文复核；规则已确定时不额外调用",
+            "type": "bool",
+            "default": true
+          },
+          "memory_kind_confidence_threshold": {
+            "description": "分类置信度阈值",
+            "hint": "低于该值的分类会进入复核；默认 0.75",
+            "type": "float",
+            "slider": {
+              "min": 0.5,
+              "max": 0.95,
+              "step": 0.05
+            },
+            "default": 0.75
+          },
+          "memory_kind_repair_confidence": {
+            "description": "修复置信度阈值",
+            "hint": "批量修复只应用达到该置信度的分类结果，低于阈值的记录标记待复核；默认 0.80（规则层上限约 0.92）",
+            "type": "float",
+            "slider": {
+              "min": 0.5,
+              "max": 0.9,
+              "step": 0.05
+            },
+            "default": 0.8
+          },
+          "memory_kind_reverse_repair": {
+            "description": "允许反向修复",
+            "hint": "开启后除了 fact→事件，也允许高置信度地把 plan/preference/relation/episode/experience 改为其他类型；默认只修 fact",
+            "type": "bool",
+            "default": false
+          },
+          "memory_group_prompt": {
+            "description": "群聊抽取提示词补充层（开发者模式保存）",
+            "hint": "由开发者模式保存，控制台设置页不展示；重启插件后必须保留。",
+            "type": "string",
+            "default": "",
+            "invisible": true,
+            "console_invisible": true
+          },
+          "memory_private_prompt": {
+            "description": "私聊抽取提示词补充层（开发者模式保存）",
+            "hint": "由开发者模式保存，控制台设置页不展示；重启插件后必须保留。",
+            "type": "string",
+            "default": "",
+            "invisible": true,
+            "console_invisible": true
+          }
+        },
+        "invisible": true
+      },
+      "memory_injection": {
+        "description": "记忆注入",
+        "hint": "控制自动回忆注入给模型的内容规模",
+        "type": "object",
+        "items": {
+          "memory_inject_max_chars": {
+            "description": "注入字数上限",
+            "hint": "自动回忆注入给模型的总字数上限（默认 1500 字）",
+            "type": "int",
+            "slider": {
+              "min": 500,
+              "max": 5000,
+              "step": 100
+            },
+            "default": 1500
+          },
+          "memory_inject_max_items": {
+            "description": "注入条数上限",
+            "hint": "自动回忆最多注入多少条记忆，0 表示不注入",
+            "type": "int",
+            "slider": {
+              "min": 0,
+              "max": 15,
+              "step": 1
+            },
+            "default": 5
+          },
+          "memory_inject_episode_mode": {
+            "description": "事件/原子注入模式",
+            "hint": "同一事件的原子与事件卡片同时命中时如何注入：atoms_first 原子优先、无原子时用事件（默认）；episode_first 事件优先；both 两者都保留（旧行为）；非法值回退 atoms_first",
+            "type": "string",
+            "options": [
+              "atoms_first",
+              "episode_first",
+              "both"
+            ],
+            "labels": [
+              "原子优先",
+              "事件优先",
+              "都保留"
+            ],
+            "default": "atoms_first"
+          },
+          "memory_recent_filler_count": {
+            "description": "近期记忆补位条数",
+            "hint": "相关性结果不足注入条数时，用时间窗口内的近期记忆补位；0 表示关闭",
+            "type": "int",
+            "slider": {
+              "min": 0,
+              "max": 20,
+              "step": 1
+            },
+            "default": 0
+          },
+          "memory_recent_filler_max_age_hours": {
+            "description": "近期补位时间窗（小时）",
+            "hint": "只补该时间窗内的近期记忆；0 表示不限时间",
+            "type": "int",
+            "slider": {
+              "min": 0,
+              "max": 8760,
+              "step": 1
+            },
+            "default": 72
+          }
+        },
+        "invisible": true
+      },
+      "memory_evaluation": {
+        "description": "记忆评估",
+        "hint": "控制记忆的时间衰减、定期巩固与低价值归档",
+        "type": "object",
+        "items": {
+          "memory_access_count_on_tool": {
+            "description": "工具阅读计入访问次数",
+            "hint": "开启后，模型主动调用记忆工具读取某条记忆才累加访问次数（影响热度、强化与抗衰减）；关闭后只更新最近访问时间。被动自动注入默认不计数",
+            "type": "bool",
+            "default": true
+          },
+          "memory_trigger_mode": {
+            "description": "召回触发方式",
+            "hint": "always：每次 LLM 请求都召回（覆盖面最高；成本由缓存、预算与 deadline 控制）；hybrid：规则/词法探针/实体探针任一命中才召回；rules：保持旧触发行为。非法值回退 always",
+            "type": "string",
+            "options": [
+              "always",
+              "hybrid",
+              "rules"
+            ],
+            "labels": [
+              "每次都召回",
+              "混合触发",
+              "仅规则"
+            ],
+            "default": "always"
+          },
+          "memory_trigger_min_interval_seconds": {
+            "description": "召回最小间隔（秒）",
+            "hint": "同一会话两次自动召回之间的最小间隔；0 表示不限制。用于 always 模式下的成本保护",
+            "type": "int",
+            "slider": {
+              "min": 0,
+              "max": 600,
+              "step": 10
+            },
+            "default": 0
+          },
+          "memory_fusion_mode": {
+            "description": "词法/向量融合方式",
+            "hint": "rrf：倒数排名融合（默认，稳定）；score：归一化分数加权融合，可配合下方 BM25 权重与一致加分。非法值回退 rrf",
+            "type": "string",
+            "options": [
+              "rrf",
+              "score"
+            ],
+            "labels": [
+              "RRF",
+              "分数加权"
+            ],
+            "default": "rrf"
+          },
+          "memory_fusion_bm25_weight": {
+            "description": "融合词法权重",
+            "hint": "score 融合模式下词法路（BM25/FTS）的权重，向量路权重为 1-该值",
+            "type": "float",
+            "slider": {
+              "min": 0,
+              "max": 1,
+              "step": 0.05
+            },
+            "default": 0.5
+          },
+          "memory_fusion_agreement_bonus": {
+            "description": "双路一致加分",
+            "hint": "同一条记忆同时被词法与向量两路命中时追加的分数奖励，0 表示关闭",
+            "type": "float",
+            "slider": {
+              "min": 0,
+              "max": 1,
+              "step": 0.05
+            },
+            "default": 0.25
+          },
+          "memory_recall_candidate_multiplier": {
+            "description": "召回候选扩窗倍数",
+            "hint": "两路各取 top_k 的多少倍候选再融合，倍数越大排序越稳、计算量越大",
+            "type": "int",
+            "slider": {
+              "min": 1,
+              "max": 10,
+              "step": 1
+            },
+            "default": 3
+          },
+          "memory_graph_recall_enable": {
+            "description": "启用实体图谱召回",
+            "hint": "复用已写入的实体/关系图，把查询实体 1 跳关联的其它记忆并入召回；需同时开启「记忆引擎 → 实体索引」；默认关闭，建议用小数据集验证后再开",
+            "type": "bool",
+            "default": false
+          },
+          "memory_graph_route_weight": {
+            "description": "图谱路权重",
+            "hint": "图谱候选并入最终排序时的权重（0–1），越大越偏向同实体/同话题的关联记忆",
+            "type": "float",
+            "slider": {
+              "min": 0,
+              "max": 1,
+              "step": 0.05
+            },
+            "default": 0.35
+          },
+          "memory_graph_expansion_limit": {
+            "description": "图谱扩展上限",
+            "hint": "单次召回最多取多少个图节点/关联候选（1–200）",
+            "type": "int",
+            "slider": {
+              "min": 1,
+              "max": 200,
+              "step": 1
+            },
+            "default": 24
+          },
+          "memory_graph_min_confidence": {
+            "description": "图谱最低置信度",
+            "hint": "只保留置信度不低于该值的实体关联，过滤噪声边",
+            "type": "float",
+            "slider": {
+              "min": 0,
+              "max": 1,
+              "step": 0.05
+            },
+            "default": 0.6
+          },
+          "memory_vector_recall_mode": {
+            "description": "向量召回触发模式",
+            "hint": "adaptive：规则未命中或词法结果不足时按策略补向量召回，减少短句/追问漏召回（默认）；rules_only：仅规则命中时调用向量（旧行为），延迟更低但可能漏记；非法值回退 adaptive",
+            "type": "string",
+            "options": [
+              "rules_only",
+              "adaptive"
+            ],
+            "labels": [
+              "仅规则命中",
+              "自适应"
+            ],
+            "default": "adaptive"
+          },
+          "memory_query_expand_chars": {
+            "description": "查询上下文扩展字数",
+            "hint": "短句或指代类消息检索前，用最近对话补全查询的最大字数；0 表示关闭扩展。范围 0–300，越界会被钳制",
+            "type": "int",
+            "slider": {
+              "min": 0,
+              "max": 300,
+              "step": 10
+            },
+            "default": 120
+          },
+          "memory_dynamic_similarity": {
+            "description": "动态相似度门槛",
+            "hint": "开启后保留条件放宽为「词面覆盖>0 或 相似度≥最低阈值 或 相似度≥max(0.45, 第一名-0.12)」，让相关但表述不同的记忆也能召回；关闭则只用固定阈值",
+            "type": "bool",
+            "default": true
+          },
+          "memory_trace_enabled": {
+            "description": "记录召回轨迹",
+            "hint": "每次自动召回在内存中留一条可解释轨迹（只存查询 hash，不存原文），供控制台召回调试台查看；关闭后完全旁路",
+            "type": "bool",
+            "default": true
+          },
+          "memory_trace_records": {
+            "description": "轨迹保留条数",
+            "hint": "内存环形缓冲保留最近多少条召回轨迹，范围 0–200；0 表示不保留，越界会被钳制",
+            "type": "int",
+            "slider": {
+              "min": 0,
+              "max": 200,
+              "step": 10
+            },
+            "default": 50
+          },
+          "memory_low_quality_weight": {
+            "description": "低质量记忆权重",
+            "hint": "低质量记忆参与重排时的分数权重（0.5–1），越小越靠后；调回 1.0 相当于不降权",
+            "type": "float",
+            "slider": {
+              "min": 0.5,
+              "max": 1,
+              "step": 0.05
+            },
+            "default": 0.8
+          },
+          "memory_consolidation_enable": {
+            "description": "定期巩固",
+            "hint": "定期把同主题的多条旧记忆合并成一条摘要",
+            "type": "bool",
+            "default": true
+          },
+          "memory_consolidation_interval_days": {
+            "description": "巩固间隔（天）",
+            "hint": "两次巩固之间的最小间隔",
+            "type": "int",
+            "slider": {
+              "min": 1,
+              "max": 30,
+              "step": 1
+            },
+            "default": 7
+          },
+          "memory_consolidation_archive": {
+            "description": "巩固仅归档",
+            "hint": "开启后巩固只把被合并的旧记忆移入归档，不直接删除；关闭时按旧行为处理",
+            "type": "bool",
+            "default": true
+          },
+          "memory_trash_retention_days": {
+            "description": "回收站保留天数",
+            "hint": "删除的记忆在回收站中保留多少天，超期后物理清理（归档记录不在回收站）",
+            "type": "int",
+            "slider": {
+              "min": 7,
+              "max": 365,
+              "step": 1
+            },
+            "default": 30
+          },
+          "memory_archive_enable": {
+            "description": "归档低价值记忆",
+            "hint": "低重要性且长期未访问的记忆会被归档，不再参与检索",
+            "type": "bool",
+            "default": true
+          },
+          "memory_archive_days": {
+            "description": "归档天数",
+            "hint": "超过多少天未访问且重要性低的记忆会被归档",
+            "type": "int",
+            "slider": {
+              "min": 7,
+              "max": 120,
+              "step": 1
+            },
+            "default": 30
+          },
+          "memory_archive_importance": {
+            "description": "归档重要性阈值",
+            "hint": "有效重要性低于该值的记忆才可能被归档（0-10；开启重要性演化时按查询时刻计算）",
+            "type": "float",
+            "slider": {
+              "min": 0,
+              "max": 10,
+              "step": 0.5
+            },
+            "default": 3.5
+          },
+          "memory_ttl_adaptive": {
+            "description": "自适应有效期",
+            "hint": "写入记忆时按「类型基础天数 × 重要性系数 × 强化系数」计算有效期；关闭后不再写有效期，改用旧的按类型硬过期策略",
+            "type": "bool",
+            "default": true
+          },
+          "memory_ttl_base": {
+            "description": "按类型基础有效期（天）",
+            "hint": "每条记忆按类型的基础有效期，单位天，范围 0–365；0 表示永不过期。重要性和访问次数会在此基础上延长，计划/事件可短一些，事实/关系可长一些。",
+            "type": "object",
+            "items": {
+              "plan_days": {
+                "description": "计划·基础天数",
+                "type": "int",
+                "slider": {
+                  "min": 0,
+                  "max": 365,
+                  "step": 1
+                },
+                "default": 2,
+                "hint": "0 表示该类型永不过期；其余数值为基础天数，范围 0–365，重要性和访问次数会在此基础上延长。"
+              },
+              "episode_days": {
+                "description": "事件·基础天数",
+                "type": "int",
+                "slider": {
+                  "min": 0,
+                  "max": 365,
+                  "step": 1
+                },
+                "default": 7,
+                "hint": "0 表示该类型永不过期；其余数值为基础天数，范围 0–365，重要性和访问次数会在此基础上延长。"
+              },
+              "preference_days": {
+                "description": "偏好·基础天数",
+                "type": "int",
+                "slider": {
+                  "min": 0,
+                  "max": 365,
+                  "step": 1
+                },
+                "default": 60,
+                "hint": "0 表示该类型永不过期；其余数值为基础天数，范围 0–365，重要性和访问次数会在此基础上延长。"
+              },
+              "relation_days": {
+                "description": "关系·基础天数",
+                "type": "int",
+                "slider": {
+                  "min": 0,
+                  "max": 365,
+                  "step": 1
+                },
+                "default": 90,
+                "hint": "0 表示该类型永不过期；其余数值为基础天数，范围 0–365，重要性和访问次数会在此基础上延长。"
+              },
+              "fact_days": {
+                "description": "事实·基础天数",
+                "type": "int",
+                "slider": {
+                  "min": 0,
+                  "max": 365,
+                  "step": 1
+                },
+                "default": 180,
+                "hint": "0 表示该类型永不过期；其余数值为基础天数，范围 0–365，重要性和访问次数会在此基础上延长。"
+              },
+              "experience_days": {
+                "description": "经验·基础天数",
+                "type": "int",
+                "slider": {
+                  "min": 0,
+                  "max": 365,
+                  "step": 1
+                },
+                "default": 60,
+                "hint": "0 表示该类型永不过期；其余数值为基础天数，范围 0–365，重要性和访问次数会在此基础上延长。"
+              }
+            }
+          },
+          "memory_kind_decay": {
+            "description": "按类型衰减",
+            "hint": "每种记忆的“半衰期”，单位天；数值越小衰减越快。计划 3 天、事实 120 天是常用起点，可按需要调整。",
+            "type": "object",
+            "items": {
+              "plan_half_life_days": {
+                "description": "计划·半衰期",
+                "type": "int",
+                "slider": {
+                  "min": 1,
+                  "max": 30,
+                  "step": 1
+                },
+                "default": 3
+              },
+              "episode_half_life_days": {
+                "description": "事件·半衰期",
+                "type": "int",
+                "slider": {
+                  "min": 1,
+                  "max": 60,
+                  "step": 1
+                },
+                "default": 7
+              },
+              "preference_half_life_days": {
+                "description": "偏好·半衰期",
+                "type": "int",
+                "slider": {
+                  "min": 7,
+                  "max": 365,
+                  "step": 1
+                },
+                "default": 60
+              },
+              "relation_half_life_days": {
+                "description": "关系·半衰期",
+                "type": "int",
+                "slider": {
+                  "min": 30,
+                  "max": 365,
+                  "step": 1
+                },
+                "default": 90
+              },
+              "fact_half_life_days": {
+                "description": "事实·半衰期",
+                "type": "int",
+                "slider": {
+                  "min": 30,
+                  "max": 365,
+                  "step": 1
+                },
+                "default": 120
+              },
+              "experience_half_life_days": {
+                "description": "经验·半衰期",
+                "type": "int",
+                "slider": {
+                  "min": 7,
+                  "max": 365,
+                  "step": 1
+                },
+                "default": 30
+              }
+            }
+          },
+          "memory_ttl_reinforce_step": {
+            "description": "TTL 强化步长",
+            "hint": "写入记忆时按访问次数延长有效期的强化系数；控制台不展示。",
+            "type": "float",
+            "slider": {
+              "min": 0,
+              "max": 0.5,
+              "step": 0.05
+            },
+            "default": 0.1,
+            "invisible": true,
+            "console_invisible": true
+          },
+          "memory_ttl_reinforce_cap": {
+            "description": "TTL 强化上限",
+            "hint": "写入记忆时按访问次数延长有效期的强化系数；控制台不展示。",
+            "type": "float",
+            "slider": {
+              "min": 0,
+              "max": 1,
+              "step": 0.05
+            },
+            "default": 0.5,
+            "invisible": true,
+            "console_invisible": true
+          }
+        },
+        "invisible": true
+      },
+      "enable": {
+        "description": "记忆总开关（旧扁平键）",
+        "hint": "旧版扁平配置兼容键；升级迁移使用，控制台不展示。",
+        "type": "bool",
+        "default": false,
+        "invisible": true,
+        "console_invisible": true
+      },
+      "auto_extract_enable": {
+        "description": "自动抽取开关（旧扁平键）",
+        "hint": "旧版扁平配置兼容键；升级迁移使用，控制台不展示。",
+        "type": "bool",
+        "default": true,
+        "invisible": true,
+        "console_invisible": true
+      },
+      "auto_extract_window": {
+        "description": "自动抽取窗口条数（旧扁平键，兼容保留）",
+        "hint": "旧版扁平配置兼容键；升级迁移使用，控制台不展示。",
+        "type": "int",
+        "default": 0,
+        "invisible": true,
+        "console_invisible": true
+      },
+      "memory_batch_messages": {
+        "description": "累计消息抽取条数（旧扁平键）",
+        "hint": "旧版扁平配置兼容键；升级迁移使用，控制台不展示。",
+        "type": "int",
+        "default": 50,
+        "invisible": true,
+        "console_invisible": true
+      },
+      "auto_extract_interval_minutes": {
+        "description": "抽取间隔分钟（旧扁平键）",
+        "hint": "旧版扁平配置兼容键；升级迁移使用，控制台不展示。",
+        "type": "int",
+        "default": 10,
+        "invisible": true,
+        "console_invisible": true
+      },
+      "private_extract_every_n": {
+        "description": "私聊抽取频率（旧扁平键）",
+        "hint": "旧版扁平配置兼容键；升级迁移使用，控制台不展示。",
+        "type": "int",
+        "default": 10,
+        "invisible": true,
+        "console_invisible": true
+      },
+      "memory_dedup_threshold": {
+        "description": "去重阈值（旧扁平键）",
+        "hint": "旧版扁平配置兼容键；升级迁移使用，控制台不展示。",
+        "type": "float",
+        "default": 0.9,
+        "invisible": true,
+        "console_invisible": true
+      },
+      "memory_conflict_threshold": {
+        "description": "冲突阈值（旧扁平键）",
+        "hint": "旧版扁平配置兼容键；升级迁移使用，控制台不展示。",
+        "type": "float",
+        "default": 0.75,
+        "invisible": true,
+        "console_invisible": true
+      },
+      "auto_extract_min_confidence": {
+        "description": "最低置信度（旧扁平键）",
+        "hint": "旧版扁平配置兼容键；升级迁移使用，控制台不展示。",
+        "type": "float",
+        "default": 0.25,
+        "invisible": true,
+        "console_invisible": true
+      },
+      "auto_extract_scope": {
+        "description": "记忆作用域（旧扁平键）",
+        "hint": "旧版扁平配置兼容键；升级迁移使用，控制台不展示。",
+        "type": "string",
+        "default": "group_first",
+        "invisible": true,
+        "console_invisible": true
+      },
+      "memory_inject_max_chars": {
+        "description": "注入字数上限（旧扁平键）",
+        "hint": "旧版扁平配置兼容键；升级迁移使用，控制台不展示。",
+        "type": "int",
+        "default": 1500,
+        "invisible": true,
+        "console_invisible": true
+      },
+      "memory_inject_max_items": {
+        "description": "注入条数上限（旧扁平键）",
+        "hint": "旧版扁平配置兼容键；升级迁移使用，控制台不展示。",
+        "type": "int",
+        "default": 5,
+        "invisible": true,
+        "console_invisible": true
+      },
+      "recall_k": {
+        "description": "召回数量（旧扁平键）",
+        "hint": "旧版扁平配置兼容键；升级迁移使用，控制台不展示。",
+        "type": "int",
+        "default": 20,
+        "invisible": true,
+        "console_invisible": true
+      },
+      "max_return_results": {
+        "description": "最大返回条数（旧扁平键）",
+        "hint": "旧版扁平配置兼容键；升级迁移使用，控制台不展示。",
+        "type": "int",
+        "default": 100,
+        "invisible": true,
+        "console_invisible": true
+      },
+      "memory_consolidation_enable": {
+        "description": "定期巩固（旧扁平键）",
+        "hint": "旧版扁平配置兼容键；升级迁移使用，控制台不展示。",
+        "type": "bool",
+        "default": true,
+        "invisible": true,
+        "console_invisible": true
+      },
+      "memory_consolidation_interval_days": {
+        "description": "巩固间隔天数（旧扁平键）",
+        "hint": "旧版扁平配置兼容键；升级迁移使用，控制台不展示。",
+        "type": "int",
+        "default": 7,
+        "invisible": true,
+        "console_invisible": true
+      },
+      "memory_archive_enable": {
+        "description": "归档低价值记忆（旧扁平键）",
+        "hint": "旧版扁平配置兼容键；升级迁移使用，控制台不展示。",
+        "type": "bool",
+        "default": true,
+        "invisible": true,
+        "console_invisible": true
+      },
+      "memory_archive_days": {
+        "description": "归档天数（旧扁平键）",
+        "hint": "旧版扁平配置兼容键；升级迁移使用，控制台不展示。",
+        "type": "int",
+        "default": 30,
+        "invisible": true,
+        "console_invisible": true
+      },
+      "memory_archive_importance": {
+        "description": "归档重要性阈值（旧扁平键）",
+        "hint": "旧版扁平配置兼容键；升级迁移使用，控制台不展示。",
+        "type": "float",
+        "default": 3.5,
+        "invisible": true,
+        "console_invisible": true
+      },
+      "embedding_provider_id": {
+        "description": "Embedding Provider（旧扁平键）",
+        "hint": "旧版扁平配置兼容键；升级迁移使用，控制台不展示。",
+        "type": "string",
+        "default": "",
+        "invisible": true,
+        "console_invisible": true
+      },
+      "auto_extract_provider_id": {
+        "description": "抽取模型 Provider（旧扁平键）",
+        "hint": "旧版扁平配置兼容键；升级迁移使用，控制台不展示。",
+        "type": "string",
+        "default": "",
+        "invisible": true,
+        "console_invisible": true
+      }
+    }
+  },
+  "runtime": {
+    "description": "调用配置",
+    "hint": "运行时全局参数，包括 LRU 缓存限制与模型调用超时设置",
+    "type": "object",
+    "items": {
+      "lru_cache": {
+        "description": "LRU 缓存限制",
+        "hint": "限制同时保留的会话来源数量，避免内存持续增长",
+        "type": "object",
+        "items": {
+          "max_origins": {
+            "description": "最大来源数",
+            "hint": "最多保留多少个 unified_msg_origin 状态，超出后淘汰最久未使用的来源",
+            "type": "int",
+            "slider": {
+              "min": 50,
+              "max": 500,
+              "step": 10
+            },
+            "default": 500
+          }
+        }
+      },
+      "timeouts": {
+        "description": "超时设置",
+        "hint": "外部模型调用超时（秒），用于图片转述与 model_choice 判定",
+        "type": "object",
+        "items": {
+          "image_caption_sec": {
+            "description": "图片转述超时(秒)",
+            "hint": "图片转述调用 LLM 的超时时间",
+            "type": "float",
+            "slider": {
+              "min": 10,
+              "max": 120,
+              "step": 1
+            },
+            "default": 45
+          },
+          "model_choice_sec": {
+            "description": "模型判定超时(秒)",
+            "hint": "model_choice 判定调用 LLM 的超时时间",
+            "type": "float",
+            "slider": {
+              "min": 10,
+              "max": 120,
+              "step": 1
+            },
+            "default": 45
+          },
+          "embedding_sec": {
+            "description": "向量化超时(秒)",
+            "hint": "单条文本向量化调用的超时时间；远程 embedding 建议 5-15 秒",
+            "type": "float",
+            "slider": {
+              "min": 0.1,
+              "max": 60,
+              "step": 0.1
+            },
+            "default": 8
+          },
+          "embedding_write_sec": {
+            "description": "记忆写入向量化超时(秒)",
+            "hint": "后台记忆逐条写入时的向量化超时时间，通常比查询更宽松",
+            "type": "float",
+            "slider": {
+              "min": 0.1,
+              "max": 120,
+              "step": 0.1
+            },
+            "default": 12
+          },
+          "recall_deadline_sec": {
+            "description": "自动回忆总时限(秒)",
+            "hint": "单次自动回忆从开始到放弃的最长耗时；超时降级（用已有结果或跳过注入）",
+            "type": "float",
+            "slider": {
+              "min": 0.1,
+              "max": 15,
+              "step": 0.1
+            },
+            "default": 3
+          }
+        }
+      },
+      "memory_tuning": {
+        "description": "记忆检索与缓存调优",
+        "hint": "性能/成本/高级调参；一般保持默认即可，修改后保存立即生效",
+        "type": "object",
+        "items": {
+          "recall_k": {
+            "description": "召回数量",
+            "hint": "语义召回候选条数",
+            "type": "int",
+            "slider": {
+              "min": 1,
+              "max": 50,
+              "step": 1
+            },
+            "default": 20
+          },
+          "max_return_results": {
+            "description": "最大返回条数",
+            "hint": "记忆工具单次最多返回多少条",
+            "type": "int",
+            "slider": {
+              "min": 1,
+              "max": 300,
+              "step": 1
+            },
+            "default": 100
+          },
+          "memory_online_scan_limit": {
+            "description": "在线扫描上限",
+            "hint": "自动回忆单次最多扫描多少条最新记忆；调小可降低延迟，但可能漏掉更早的记忆（工具与控制台不受影响）",
+            "type": "int",
+            "slider": {
+              "min": 100,
+              "max": 5000,
+              "step": 100
+            },
+            "default": 900
+          },
+          "memory_min_similarity": {
+            "description": "最低相似度",
+            "hint": "召回结果与问题的相似度低于该值时丢弃，避免注入不相关的记忆",
+            "type": "float",
+            "slider": {
+              "min": 0,
+              "max": 1,
+              "step": 0.05
+            },
+            "default": 0.55
+          },
+          "memory_mmr_enabled": {
+            "description": "卡片去重",
+            "hint": "多张卡片内容重复时做多样性惩罚，避免同一件事占满注入额度",
+            "type": "bool",
+            "default": true
+          },
+          "memory_kind_badge": {
+            "description": "卡片显示类型",
+            "hint": "在注入卡片里显示记忆类型（plan/preference 等），便于模型区分计划与偏好",
+            "type": "bool",
+            "default": true
+          },
+          "memory_entity_boost": {
+            "description": "实体命中加分",
+            "hint": "记忆中的实体出现在当前消息时，提高该条记忆的排序权重",
+            "type": "float",
+            "slider": {
+              "min": 0,
+              "max": 0.5,
+              "step": 0.02
+            },
+            "default": 0.1
+          },
+          "memory_lexical_recall": {
+            "description": "关键词召回",
+            "hint": "启用本地关键词（bigram）召回通道，精确词命中时无需调用 embedding，可降低延迟",
+            "type": "bool",
+            "default": true
+          },
+          "memory_embedding_cache_ttl": {
+            "description": "向量缓存时长（秒）",
+            "hint": "相同问题在此时长内复用查询向量，0 表示关闭缓存",
+            "type": "int",
+            "slider": {
+              "min": 0,
+              "max": 3600,
+              "step": 30
+            },
+            "default": 300
+          },
+          "memory_embedding_cache_size": {
+            "description": "向量缓存条数",
+            "hint": "查询向量缓存的最大条目数，0 表示关闭缓存",
+            "type": "int",
+            "slider": {
+              "min": 0,
+              "max": 2048,
+              "step": 64
+            },
+            "default": 256
+          },
+          "memory_recall_cache_ttl_sec": {
+            "description": "回忆缓存时长（秒）",
+            "hint": "同一会话的自动回忆结果在此时长内复用，0 表示关闭缓存",
+            "type": "int",
+            "slider": {
+              "min": 0,
+              "max": 600,
+              "step": 5
+            },
+            "default": 45
+          },
+          "memory_recall_cache_entries": {
+            "description": "回忆缓存条数",
+            "hint": "自动回忆结果缓存的最大条目数，超出后淘汰最久未使用的条目",
+            "type": "int",
+            "slider": {
+              "min": 8,
+              "max": 2048,
+              "step": 8
+            },
+            "default": 256
+          },
+          "memory_dedup_threshold": {
+            "description": "去重阈值",
+            "hint": "相似度达到该值视为重复记忆，直接跳过",
+            "type": "float",
+            "slider": {
+              "min": 0.8,
+              "max": 0.99,
+              "step": 0.01
+            },
+            "default": 0.9
+          },
+          "memory_conflict_threshold": {
+            "description": "冲突阈值",
+            "hint": "相似度处于冲突与去重阈值之间时，两条记忆都保留（不再标记失效）",
+            "type": "float",
+            "slider": {
+              "min": 0.5,
+              "max": 0.89,
+              "step": 0.01
+            },
+            "default": 0.75
+          },
+          "memory_window_gap_minutes": {
+            "description": "对话间隔切窗（分钟）",
+            "hint": "会话空闲超过该时长且已攒 3 条以上未总结消息时兜底总结一次；0 表示关闭。它不依赖下一条消息，是低活跃群的保底",
+            "type": "int",
+            "slider": {
+              "min": 0,
+              "max": 240,
+              "step": 10
+            },
+            "default": 60
+          },
+          "memory_importance_decay": {
+            "description": "重要性随时间演化",
+            "hint": "召回排序与归档判定时按时间衰减重要性（仅查询侧计算，不写库）；关闭后一律使用原始重要性",
+            "type": "bool",
+            "default": true
+          },
+          "memory_importance_decay_rate": {
+            "description": "重要性日衰减率",
+            "hint": "每经过一天，有效重要性按该比例指数衰减；越大遗忘越快",
+            "type": "float",
+            "slider": {
+              "min": 0,
+              "max": 0.2,
+              "step": 0.005
+            },
+            "default": 0.01
+          },
+          "memory_importance_decay_floor": {
+            "description": "重要性衰减下限",
+            "hint": "有效重要性最低保留到该值，避免直接归零（0-10）",
+            "type": "float",
+            "slider": {
+              "min": 0,
+              "max": 5,
+              "step": 0.5
+            },
+            "default": 0.5
+          },
+          "memory_importance_decay_access_window_days": {
+            "description": "近期访问窗口（天）",
+            "hint": "最近多少天内有访问，才按「近期访问」获得抗衰减加成",
+            "type": "int",
+            "slider": {
+              "min": 1,
+              "max": 365,
+              "step": 1
+            },
+            "default": 30
+          },
+          "memory_importance_decay_access_max_count": {
+            "description": "访问次数饱和上限",
+            "hint": "访问次数达到该值后抗衰减收益不再增加",
+            "type": "int",
+            "slider": {
+              "min": 1,
+              "max": 100,
+              "step": 1
+            },
+            "default": 10
+          },
+          "memory_importance_protected_threshold": {
+            "description": "受保护重要性阈值",
+            "hint": "原始重要性达到该值的记忆不随时间衰减（0-10；默认 10.0 表示只保护满分记忆）",
+            "type": "float",
+            "slider": {
+              "min": 5,
+              "max": 10,
+              "step": 0.5
+            },
+            "default": 10
+          },
+          "memory_archive_retention_days": {
+            "description": "归档区保留天数",
+            "hint": "已归档记忆超过多少天后物理删除（不写回收站、不可恢复）；0 表示永久保留",
+            "type": "int",
+            "slider": {
+              "min": 0,
+              "max": 3650,
+              "step": 1
+            },
+            "default": 0
+          },
+          "recall_slots": {
+            "description": "召回并发槽上限",
+            "hint": "自动召回同时最多几个请求；默认 2，调整后需重启插件生效。",
+            "type": "int",
+            "slider": {
+              "min": 1,
+              "max": 8,
+              "step": 1
+            },
+            "default": 2,
+            "invisible": true,
+            "console_invisible": true
+          }
+        }
+      },
+      "memory_engine": {
+        "description": "记忆引擎（内部/实验）",
+        "hint": "Atom/Evidence 写入与影子召回默认关闭；用户画像投影、画像注入、实体索引、图谱影子召回默认开启。属高级/内部能力，一般无需修改",
+        "type": "object",
+        "items": {
+          "memory_atom_enabled": {
+            "description": "启用 Atom 原子事实写入",
+            "hint": "开启后新记忆会同步写入 Atom/Evidence 数据层；关闭不影响原有记忆功能",
+            "type": "bool",
+            "default": false
+          },
+          "memory_atom_shadow_recall": {
+            "description": "Atom 影子召回",
+            "hint": "仅记录 Atom 候选与旧路线的重叠度到召回轨迹，不改变实际注入结果",
+            "type": "bool",
+            "default": false
+          },
+          "memory_new_recall_shadow": {
+            "description": "新旧召回影子对照",
+            "hint": "影子召回总闸；关闭后所有影子计算停止",
+            "type": "bool",
+            "default": true
+          },
+          "memory_atom_backfill_batch_size": {
+            "description": "Atom 回填批次大小",
+            "hint": "历史回填时每批处理的记忆条数；调小可降低单次占用，调大更快",
+            "type": "int",
+            "slider": {
+              "min": 10,
+              "max": 500,
+              "step": 10
+            },
+            "default": 50
+          },
+          "memory_profile_enabled": {
+            "description": "启用用户画像投影",
+            "hint": "从已写入记忆规则化提取稳定偏好/基本信息，存入 Profile 三表；默认开启",
+            "type": "bool",
+            "default": true
+          },
+          "memory_profile_inject_enabled": {
+            "description": "画像注入上下文",
+            "hint": "自动召回时把紧凑画像摘要注入上下文；默认开启，建议先验证画像质量",
+            "type": "bool",
+            "default": true
+          },
+          "memory_entity_index_enabled": {
+            "description": "启用实体/图谱索引",
+            "hint": "从 Atom 实体与参与者构建实体表与关系边；默认开启，仅派生索引",
+            "type": "bool",
+            "default": true
+          },
+          "memory_graph_shadow_recall": {
+            "description": "图谱影子召回",
+            "hint": "按实体关系检索候选并写入召回轨迹，不改变实际注入；默认开启",
+            "type": "bool",
+            "default": true
+          }
+        }
+      }
+    },
+    "invisible": true
+  }
+}
