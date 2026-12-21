@@ -3,6 +3,7 @@
 # Reply & Memory
 
 让你的 Bot 像真正的群友一样，它知道什么时候该搭话、该叫谁，也会把群里的故事悄悄记在心里。
+
 ![AstrBot](https://badgen.net/badge/AstrBot/%3E%3D4.29.0/4b8bf5?style=classic)[![Version](https://img.shields.io/badge/version-v1.1.2-12a37a)](./CHANGELOG.md)[![License](https://img.shields.io/badge/license-AGPL--3.0-blue)](./LICENSE)
 
 >Reply & Memory 以下内容简称 R&M
