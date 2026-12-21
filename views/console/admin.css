@@ -1,0 +1,2502 @@
+/* 设计系统样式（已裁剪掉用不到的规则，规则顺序与优先级不变）。请不要直接改本文件，覆盖请写在 theme.css 之后。 */
+.group-item .gid {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#group-empty .inline-form {
+  margin-top: 16px;
+}
+#toast.toast.show {
+  display: block;
+}
+.status-row[data-jump] {
+  cursor: pointer;
+}
+.status-row[data-jump]:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+@media (max-width: 899px) {
+  html[data-skin="lines"] #group-actions button,
+  html[data-skin="lines"] .panel-actions button {
+      width: auto;
+      min-width: 0;
+  }
+  html[data-skin="lines"] #group-actions .icon-btn,
+  html[data-skin="lines"] .panel-actions .icon-btn {
+      width: 32px;
+      min-width: 32px;
+      padding: 0;
+  }
+}
+@media (max-width: 899px) {
+  html[data-skin="lines"] #group-panel .group-panel-head .panel-actions,
+  html[data-skin="lines"] #group-panel #group-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+      margin-left: 0;
+      justify-content: flex-end;
+  }
+}
+@media (max-width: 899px) {
+  #group-panel .group-panel-head {
+      flex-wrap: wrap;
+  }
+  #group-panel .group-panel-head .group-title-block {
+      flex: 1 1 auto;
+      min-width: 0;
+  }
+  #group-panel .panel-actions {
+      width: 100%;
+      margin-left: 0;
+      justify-content: flex-end;
+  }
+}
+html[data-skin="lingdong"] .bottom-tabs {
+  display: none !important;
+}
+#save-global { order: 2;
+}
+#reset-global { order: 1;
+}
+#group-actions [data-action="reload"] { order: 2;
+}
+#save-group { order: 3;
+}
+@media (max-width: 899px) {
+  #group-panel .group-panel-head {
+      flex-wrap: wrap;
+      align-items: center;
+  }
+  #group-panel .group-title-block {
+      flex: 1 1 auto;
+      min-width: 0;
+  }
+  #group-panel .panel-actions {
+      display: flex !important;
+      flex-wrap: wrap;
+      width: 100% !important;
+      margin-left: 0;
+      justify-content: flex-end;
+      gap: 8px;
+  }
+  #group-actions button {
+      width: auto !important;
+      min-width: 0;
+  }
+  #group-actions #save-group {
+      width: 36px !important;
+      min-width: 36px !important;
+      height: 36px !important;
+      padding: 0 !important;
+  }
+  #group-actions [data-action="reload"] {
+      width: 36px !important;
+      min-width: 36px !important;
+      height: 36px !important;
+      padding: 0 !important;
+  }
+  html[data-skin="lines"] #group-actions #save-group,
+  html[data-skin="lines"] #group-actions [data-action="reload"] {
+      width: 32px !important;
+      min-width: 32px !important;
+      height: 32px !important;
+      border-radius: 2px !important;
+  }
+}
+#group-panel .group-panel-head .panel-actions [data-action="reload"] { order: 2;
+}
+#group-panel .group-panel-head .panel-actions #save-group { order: 3;
+}
+@media (max-width: 899px) {
+  #group-panel .group-panel-head .panel-actions {
+      justify-content: flex-end;
+  }
+  #group-actions #save-group,
+  #group-actions [data-action="reload"] {
+      height: 36px !important;
+      min-height: 36px !important;
+      max-height: 36px !important;
+  }
+  html[data-skin="lines"] #group-actions #save-group,
+  html[data-skin="lines"] #group-actions [data-action="reload"] {
+      height: 32px !important;
+      min-height: 32px !important;
+      max-height: 32px !important;
+  }
+  #group-panel .group-panel-head .panel-actions {
+      flex-wrap: wrap;
+      width: 100% !important;
+      margin-left: 0;
+  }
+}
+.bottom-tabs[hidden] {
+  display: none !important;
+}
+@media (max-width: 899px) {
+  html[data-skin="lingdong"] .tabs-row .seg-wrap {
+      position: relative;
+      overflow: hidden;
+  }
+  html[data-skin="lingdong"] .tabs-row .tabs.seg {
+      overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      -webkit-mask-image: linear-gradient(
+        to right,
+        transparent 0,
+        #000 10px,
+        #000 calc(100% - 22px),
+        transparent 100%
+      );
+      mask-image: linear-gradient(
+        to right,
+        transparent 0,
+        #000 10px,
+        #000 calc(100% - 22px),
+        transparent 100%
+      );
+  }
+  html[data-skin="lingdong"] .tabs-row .tabs.seg::-webkit-scrollbar {
+      display: none;
+  }
+}
+@media (max-width: 720px) {
+  .scroll-spacer {
+      height: 35dvh !important;
+  }
+}
+@media (max-width: 899px) {
+  #group-panel .group-panel-head {
+      display: flex !important;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 8px;
+  }
+  #group-panel .group-panel-head .group-title-block {
+      flex: 1 1 auto;
+      min-width: 0;
+  }
+  #group-panel .group-panel-head .group-title-block h3,
+  #group-panel .group-panel-head .group-title-block p {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+  }
+  #group-panel .group-panel-head .panel-actions {
+      display: flex !important;
+      flex-wrap: nowrap;
+      width: auto !important;
+      margin-left: auto;
+      justify-content: flex-end;
+      gap: 6px;
+  }
+  #group-actions #independent-toggle {
+      width: auto !important;
+      min-width: 0 !important;
+      padding: 0 10px !important;
+      white-space: nowrap;
+  }
+}
+@media (max-width: 720px) {
+  html[data-skin="lines"] .panel-actions .small-btn,
+  html[data-skin="lines"] #save-group,
+  html[data-skin="lines"] #reset-group,
+  html[data-skin="lines"] #save-global,
+  html[data-skin="lines"] #reset-global {
+      height: 30px !important;
+      min-height: 30px !important;
+      max-height: 30px !important;
+  }
+  html[data-skin="lines"] #independent-toggle {
+      height: 30px !important;
+      min-height: 30px !important;
+      max-height: 30px !important;
+      padding: 0 10px !important;
+      font-size: 12px !important;
+      line-height: 1;
+  }
+  html[data-skin="lines"] .tabs-row .tabs,
+  html[data-skin="lines"] .tabs-row .tabs.seg,
+  html[data-skin="lines"] .sticky-head .tabs,
+  html[data-skin="lines"] .sticky-head .tabs.seg {
+      flex-wrap: nowrap !important;
+      overflow-x: auto !important;
+      overflow-y: hidden !important;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      -webkit-overflow-scrolling: touch;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 12px, #000 calc(100% - 18px), transparent 100%) !important;
+      mask-image: linear-gradient(90deg, transparent 0, #000 12px, #000 calc(100% - 18px), transparent 100%) !important;
+  }
+  html[data-skin="lines"] .tabs-row .tabs::-webkit-scrollbar,
+  html[data-skin="lines"] .sticky-head .tabs::-webkit-scrollbar {
+      display: none;
+  }
+  html[data-skin="lines"] .tabs-row .tab,
+  html[data-skin="lines"] .sticky-head .tab {
+      flex: 0 0 auto;
+  }
+  html[data-skin="lines"] .tabs-row {
+      height: auto !important;
+      min-height: 0 !important;
+  }
+}
+html[data-skin="lines"] .panel-actions .small-btn,
+html[data-skin="lines"] #save-group,
+html[data-skin="lines"] #reset-group,
+html[data-skin="lines"] #save-global,
+html[data-skin="lines"] #reset-global {
+  height: 30px !important;
+  min-height: 30px !important;
+  max-height: 30px !important;
+  width: 32px !important;
+  min-width: 32px !important;
+  max-width: 32px !important;
+  padding: 0 !important;
+}
+html[data-skin="lines"] #independent-toggle {
+  height: 30px !important;
+  min-height: 30px !important;
+  max-height: 30px !important;
+  padding: 0 10px !important;
+  font-size: 12px !important;
+  line-height: 1;
+}
+:root {
+  --hdr-control: 36px;
+  --hdr-gap: 8px;
+}
+#group-panel .group-panel-head {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 12px 14px 8px !important;
+}
+#group-panel .group-panel-head .group-title-block {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+#group-panel .group-avatar {
+  width: 52px !important;
+  height: 52px !important;
+  border: 1px solid var(--border-strong, var(--border)) !important;
+  border-radius: 2px !important;
+  background: var(--surface-2) !important;
+  object-fit: cover !important;
+  flex: none !important;
+}
+#group-actions {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: var(--hdr-gap) !important;
+  width: auto !important;
+  margin-left: auto !important;
+}
+#group-actions #save-group,
+#group-actions #reset-group {
+  width: var(--hdr-control) !important;
+  min-width: var(--hdr-control) !important;
+  max-width: var(--hdr-control) !important;
+  height: var(--hdr-control) !important;
+  min-height: var(--hdr-control) !important;
+  max-height: var(--hdr-control) !important;
+  padding: 0 !important;
+  box-sizing: border-box;
+}
+#group-actions #independent-toggle.stateful-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  width: auto !important;
+  min-width: 82px !important;
+  max-width: none !important;
+  height: var(--hdr-control) !important;
+  min-height: var(--hdr-control) !important;
+  max-height: var(--hdr-control) !important;
+  padding: 0 10px !important;
+  box-sizing: border-box;
+  border: 1px solid var(--border) !important;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 12.5px !important;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  flex: none;
+}
+#group-actions #independent-toggle .stateful-icon {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+#group-actions #independent-toggle[data-state="independent"] {
+  border-color: var(--primary) !important;
+  background: var(--primary) !important;
+  color: var(--primary-text) !important;
+}
+#group-actions #independent-toggle:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+#group-actions #independent-toggle:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+html[data-skin="lingdong"] #group-actions #independent-toggle {
+  transition:
+    background-color 0.22s ease,
+    color 0.22s ease,
+    border-color 0.22s ease,
+    box-shadow 0.22s ease;
+}
+html[data-skin="lines"] #group-actions #independent-toggle {
+  transition: none !important;
+}
+@media (hover: hover) {
+  html[data-skin="lingdong"]
+      #group-actions
+      #independent-toggle[data-state="follow"]:hover {
+      background: var(--surface-2);
+      border-color: var(--border-strong, var(--border)) !important;
+  }
+  html[data-skin="lingdong"]
+      #group-actions
+      #independent-toggle[data-state="independent"]:hover {
+      background: color-mix(in srgb, var(--primary) 88%, #000) !important;
+      box-shadow: 0 2px 8px color-mix(in srgb, var(--primary) 22%, transparent);
+  }
+  html[data-skin="lines"]
+      #group-actions
+      #independent-toggle[data-state="follow"]:hover {
+      background: transparent;
+      border-color: var(--border) !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #group-actions #independent-toggle {
+      transition: none !important;
+  }
+}
+.icon-link { --icon-url: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%23000'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%20%3E%3Cpath%20d='M10%2013a5%205%200%200%200%207.54.54l3-3a5%205%200%200%200-7.07-7.07l-1.72%201.71'/%3E%3Cpath%20d='M14%2011a5%205%200%200%200-7.54-.54l-3%203a5%205%200%200%200%207.07%207.07l1.71-1.71'/%3E%3C/svg%3E");
+}
+.icon-unlink { --icon-url: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%23000'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%20%3E%3Cpath%20d='m18.84%2012.25%201.72-1.71h-.02a5.004%205.004%200%200%200-.12-7.07%205.006%205.006%200%200%200-6.95%200l-1.72%201.71'/%3E%3Cpath%20d='m5.17%2011.75-1.71%201.71a5.004%205.004%200%200%200%20.12%207.07%205.006%205.006%200%200%200%206.95%200l1.71-1.71'/%3E%3Cpath%20d='M8%202v3'/%3E%3Cpath%20d='M2%208h3'/%3E%3Cpath%20d='M16%2019v3'/%3E%3Cpath%20d='M19%2016h3'/%3E%3C/svg%3E");
+}
+.icon.morph-icon {
+  stroke-width: 2;
+}
+#group-panel .group-panel-head .panel-actions #save-group,
+#group-panel .group-panel-head .panel-actions #reset-group {
+  width: var(--hdr-control) !important;
+  min-width: var(--hdr-control) !important;
+  max-width: var(--hdr-control) !important;
+  height: var(--hdr-control) !important;
+  min-height: var(--hdr-control) !important;
+  max-height: var(--hdr-control) !important;
+  padding: 0 !important;
+}
+#group-panel .group-panel-head .panel-actions #independent-toggle.stateful-btn {
+  height: var(--hdr-control) !important;
+  min-height: var(--hdr-control) !important;
+  max-height: var(--hdr-control) !important;
+}
+#group-actions #independent-toggle.stateful-btn {
+  width: 74px !important;
+  min-width: 74px !important;
+  max-width: 74px !important;
+  padding: 0 4px !important;
+  gap: 3px !important;
+}
+#group-actions #independent-toggle .stateful-icon {
+  width: 12px;
+  height: 12px;
+}
+html[data-skin="lingdong"] #group-panel .group-panel-head {
+  padding: 2px 0 6px !important;
+  gap: 10px !important;
+}
+html[data-skin="lingdong"] #group-panel .group-avatar {
+  border: 0 !important;
+  border-radius: 16px !important;
+}
+html[data-skin="lingdong"] #group-actions {
+  gap: 6px !important;
+}
+html[data-skin="lingdong"] #group-actions #independent-toggle.stateful-btn {
+  border-radius: 999px !important;
+}
+html[data-skin="lingdong"] #group-actions #independent-toggle .stateful-icon {
+  display: none !important;
+}
+#group-actions #independent-toggle.stateful-btn {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 48px !important;
+  min-width: 48px !important;
+  max-width: 48px !important;
+  height: 48px !important;
+  min-height: 48px !important;
+  max-height: 48px !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  overflow: hidden !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: #2d3748 !important;
+  color: #ffffff !important;
+  box-shadow: none;
+  font: inherit;
+  font-size: 13px !important;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  flex: none;
+  transition:
+    width 450ms ease-in-out 100ms,
+    border-radius 450ms ease-in-out 100ms,
+    background-color 350ms ease,
+    box-shadow 450ms ease;
+}
+#group-actions #independent-toggle.stateful-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    var(--primary) 0%,
+    color-mix(in srgb, var(--primary) 72%, #000) 100%
+  );
+  opacity: 0;
+  transition: opacity 450ms ease;
+  pointer-events: none;
+}
+#group-actions #independent-toggle.stateful-btn > * {
+  position: relative;
+  z-index: 1;
+}
+#group-actions #independent-toggle.stateful-icon,
+#group-actions #independent-toggle .stateful-icon {
+  display: block !important;
+  width: 18px !important;
+  height: 18px !important;
+  flex: none;
+}
+#group-actions #independent-toggle .stateful-text {
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  transition:
+    opacity 150ms ease,
+    max-width 450ms ease 100ms;
+}
+#group-actions #independent-toggle.stateful-btn[data-state="on"] {
+  width: 96px !important;
+  min-width: 96px !important;
+  max-width: 96px !important;
+  padding: 0 12px !important;
+  gap: 6px !important;
+  justify-content: flex-start !important;
+  border-radius: 999px !important;
+  color: var(--primary-text) !important;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--primary) 28%, transparent),
+    0 6px 18px color-mix(in srgb, var(--primary) 28%, transparent);
+  transition:
+    width 450ms ease-in-out,
+    border-radius 450ms ease-in-out,
+    background-color 350ms ease,
+    box-shadow 450ms ease;
+}
+#group-actions #independent-toggle.stateful-btn[data-state="on"]::before {
+  opacity: 1;
+}
+#group-actions #independent-toggle.stateful-btn[data-state="on"] .stateful-text {
+  max-width: 64px;
+  opacity: 1;
+  margin: 0;
+  transition:
+    opacity 180ms ease 120ms,
+    max-width 450ms ease;
+}
+@media (min-width: 900px) {
+  #group-actions #independent-toggle.stateful-btn[data-state="on"] {
+      width: 144px !important;
+      min-width: 144px !important;
+      max-width: 144px !important;
+  }
+}
+@media (hover: hover) {
+  html[data-skin="lingdong"]
+      #group-actions
+      #independent-toggle.stateful-btn[data-state="off"]:hover {
+      background: #3a4657 !important;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  }
+  html[data-skin="lingdong"]
+      #group-actions
+      #independent-toggle.stateful-btn[data-state="on"]:hover {
+      filter: brightness(1.06);
+      box-shadow:
+        0 0 0 1px color-mix(in srgb, var(--primary) 32%, transparent),
+        0 8px 22px color-mix(in srgb, var(--primary) 38%, transparent);
+  }
+}
+html[data-skin="lines"] #group-actions #independent-toggle.stateful-btn,
+html[data-skin="lines"] #group-actions #independent-toggle.stateful-btn::before,
+html[data-skin="lines"] #group-actions #independent-toggle .stateful-text {
+  transition: none !important;
+}
+html[data-skin="lines"]
+  #group-actions
+  #independent-toggle.stateful-btn[data-state="off"]:hover {
+  background: #2d3748 !important;
+  box-shadow: none;
+}
+html[data-skin="lines"]
+  #group-actions
+  #independent-toggle.stateful-btn[data-state="on"]:hover {
+  filter: none;
+}
+#group-actions {
+  align-items: center !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  #group-actions #independent-toggle.stateful-btn,
+  #group-actions #independent-toggle.stateful-btn::before,
+  #group-actions #independent-toggle .stateful-text {
+      transition: none !important;
+  }
+}
+html[data-skin="lingdong"] #group-actions #independent-toggle .stateful-icon {
+  display: block !important;
+}
+#group-panel .group-panel-head .panel-actions #independent-toggle.stateful-btn {
+  height: 48px !important;
+  min-height: 48px !important;
+  max-height: 48px !important;
+}
+html[data-skin="lingdong"] #group-actions #independent-toggle.stateful-btn {
+  transition:
+    width 450ms ease-in-out 100ms,
+    border-radius 450ms ease-in-out 100ms,
+    background-color 350ms ease,
+    box-shadow 450ms ease !important;
+}
+html[data-skin="lingdong"]
+  #group-actions
+  #independent-toggle.stateful-btn[data-state="on"] {
+  transition:
+    width 450ms ease-in-out,
+    border-radius 450ms ease-in-out,
+    background-color 350ms ease,
+    box-shadow 450ms ease !important;
+}
+#group-actions #independent-toggle.stateful-btn,
+#group-actions #independent-toggle.stateful-btn[data-state="on"] {
+  min-width: 0 !important;
+  max-width: none !important;
+}
+#group-actions #independent-toggle.stateful-btn {
+  justify-content: flex-start !important;
+  padding: 0 0 0 15px !important;
+  transition:
+    width 450ms ease-in-out 100ms,
+    border-radius 450ms ease-in-out 100ms,
+    padding-left 450ms ease-in-out 100ms,
+    padding-right 450ms ease 100ms,
+    background-color 350ms ease,
+    box-shadow 450ms ease !important;
+}
+#group-actions #independent-toggle.stateful-btn[data-state="on"] {
+  padding: 0 12px !important;
+  transition:
+    width 450ms ease-in-out,
+    border-radius 450ms ease-in-out,
+    padding-left 450ms ease-in-out,
+    padding-right 450ms ease,
+    background-color 350ms ease,
+    box-shadow 450ms ease !important;
+}
+html[data-skin="lingdong"] #group-actions #independent-toggle.stateful-btn {
+  transition:
+    width 450ms ease-in-out 100ms,
+    border-radius 450ms ease-in-out 100ms,
+    padding-left 450ms ease-in-out 100ms,
+    padding-right 450ms ease 100ms,
+    background-color 350ms ease,
+    box-shadow 450ms ease !important;
+}
+html[data-skin="lingdong"]
+  #group-actions
+  #independent-toggle.stateful-btn[data-state="on"] {
+  transition:
+    width 450ms ease-in-out,
+    border-radius 450ms ease-in-out,
+    padding-left 450ms ease-in-out,
+    padding-right 450ms ease,
+    background-color 350ms ease,
+    box-shadow 450ms ease !important;
+}
+html[data-skin="lines"] #group-actions #independent-toggle.stateful-btn,
+html[data-skin="lines"]
+  #group-actions
+  #independent-toggle.stateful-btn[data-state="on"] {
+  transition: none !important;
+}
+#group-actions #independent-toggle.stateful-btn[data-state="on"] {
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--primary) 32%, transparent),
+    0 8px 22px color-mix(in srgb, var(--primary) 38%, transparent) !important;
+}
+html[data-skin="lingdong"]
+  #group-actions
+  #independent-toggle.stateful-btn[data-state="off"] {
+  border-radius: 50% !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  #group-actions #independent-toggle.stateful-btn,
+  #group-actions #independent-toggle.stateful-btn[data-state="on"],
+  #group-actions #independent-toggle.stateful-btn[data-state="off"],
+  #group-actions #independent-toggle.stateful-btn::before,
+  #group-actions #independent-toggle .stateful-text {
+      transition: none !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-skin="lingdong"] #group-actions #independent-toggle.stateful-btn,
+  html[data-skin="lines"] #group-actions #independent-toggle.stateful-btn,
+  html[data-skin="lingdong"]
+      #group-actions
+      #independent-toggle.stateful-btn[data-state="on"],
+  html[data-skin="lines"]
+      #group-actions
+      #independent-toggle.stateful-btn[data-state="on"],
+  html[data-skin="lingdong"]
+      #group-actions
+      #independent-toggle.stateful-btn[data-state="off"],
+  html[data-skin="lines"]
+      #group-actions
+      #independent-toggle.stateful-btn[data-state="off"],
+  html[data-skin="lingdong"] #group-actions #independent-toggle.stateful-btn::before,
+  html[data-skin="lines"] #group-actions #independent-toggle.stateful-btn::before,
+  html[data-skin="lingdong"] #group-actions #independent-toggle .stateful-text,
+  html[data-skin="lines"] #group-actions #independent-toggle .stateful-text {
+      transition: none !important;
+  }
+}
+html[data-skin="lingdong"] #group-actions #independent-toggle.stateful-btn {
+  width: 48px !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  height: 48px !important;
+  min-height: 48px !important;
+  max-height: 48px !important;
+  justify-content: flex-start !important;
+  padding: 0 0 0 14px !important;
+  border-radius: 50% !important;
+  background: #2d3748 !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+  transition:
+    width 450ms ease-in-out 100ms,
+    border-radius 450ms ease-in-out 100ms,
+    padding-left 450ms ease-in-out 100ms,
+    padding-right 450ms ease 100ms,
+    background-color 350ms ease,
+    box-shadow 450ms ease !important;
+}
+html[data-skin="lingdong"]
+  #group-actions
+  #independent-toggle.stateful-btn[data-state="on"] {
+  width: 48px !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  border-radius: 50% !important;
+  color: var(--primary-text) !important;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--primary) 32%, transparent),
+    0 6px 18px color-mix(in srgb, var(--primary) 32%, transparent) !important;
+  transition:
+    width 450ms ease-in-out,
+    border-radius 450ms ease-in-out,
+    padding-left 450ms ease-in-out,
+    padding-right 450ms ease,
+    background-color 350ms ease,
+    box-shadow 450ms ease !important;
+}
+html[data-skin="lingdong"]
+  #group-actions
+  #independent-toggle.stateful-btn.is-expanded {
+  width: 96px !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  padding: 0 12px !important;
+  gap: 6px !important;
+  border-radius: 999px !important;
+}
+@media (min-width: 900px) {
+  html[data-skin="lingdong"]
+      #group-actions
+      #independent-toggle.stateful-btn.is-expanded {
+      width: 144px !important;
+  }
+}
+html[data-skin="lingdong"] #group-actions #independent-toggle .stateful-text {
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  transition:
+    opacity 150ms ease,
+    max-width 450ms ease 100ms;
+}
+html[data-skin="lingdong"]
+  #group-actions
+  #independent-toggle
+  .stateful-text-follow {
+  display: none;
+}
+html[data-skin="lingdong"]
+  #group-actions
+  #independent-toggle.stateful-btn.is-expanded[data-state="on"]
+  .stateful-text-on {
+  max-width: 64px;
+  opacity: 1;
+  transition:
+    opacity 180ms ease 120ms,
+    max-width 450ms ease;
+}
+html[data-skin="lingdong"]
+  #group-actions
+  #independent-toggle.stateful-btn::before {
+  opacity: 0;
+}
+html[data-skin="lingdong"]
+  #group-actions
+  #independent-toggle.stateful-btn[data-state="on"]::before {
+  opacity: 1;
+}
+@media (hover: hover) {
+  html[data-skin="lingdong"]
+      #group-actions
+      #independent-toggle.stateful-btn[data-state="off"]:hover {
+      background: #3a4657 !important;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18) !important;
+  }
+  html[data-skin="lingdong"]
+      #group-actions
+      #independent-toggle.stateful-btn[data-state="on"]:hover {
+      filter: brightness(1.06);
+      box-shadow:
+        0 0 0 1px color-mix(in srgb, var(--primary) 32%, transparent),
+        0 8px 22px color-mix(in srgb, var(--primary) 38%, transparent) !important;
+  }
+}
+html[data-skin="lines"] #group-panel .group-panel-head .panel-actions #independent-toggle.stateful-btn {
+  width: 74px !important;
+  min-width: 74px !important;
+  max-width: 74px !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  max-height: 36px !important;
+  padding: 0 4px !important;
+  gap: 3px !important;
+  justify-content: center !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 2px !important;
+  background: transparent !important;
+  color: var(--text) !important;
+  box-shadow: none !important;
+  transition: none !important;
+}
+html[data-skin="lines"]
+  #group-actions
+  #independent-toggle.stateful-btn[data-state="on"] {
+  border-color: var(--primary) !important;
+  background: var(--primary) !important;
+  color: var(--primary-text) !important;
+  box-shadow: none !important;
+}
+html[data-skin="lines"] #group-actions #independent-toggle.stateful-btn::before {
+  display: none !important;
+}
+html[data-skin="lines"] #group-actions #independent-toggle .stateful-text {
+  font-size: 12px !important;
+  max-width: none;
+  opacity: 1;
+  overflow: visible;
+  white-space: nowrap;
+  transition: none !important;
+}
+html[data-skin="lines"]
+  #group-actions
+  #independent-toggle
+  .stateful-text-follow {
+  display: inline;
+}
+html[data-skin="lines"]
+  #group-actions
+  #independent-toggle
+  .stateful-text-on {
+  display: none;
+}
+html[data-skin="lines"]
+  #group-actions
+  #independent-toggle.stateful-btn[data-state="on"]
+  .stateful-text-follow {
+  display: none;
+}
+html[data-skin="lines"]
+  #group-actions
+  #independent-toggle.stateful-btn[data-state="on"]
+  .stateful-text-on {
+  display: inline;
+}
+html[data-skin="lines"]
+  #group-actions
+  #independent-toggle.stateful-btn[data-state="off"]:hover,
+  html[data-skin="lines"]
+  #group-actions
+  #independent-toggle.stateful-btn[data-state="on"]:hover {
+  filter: none;
+  box-shadow: none !important;
+}
+html[data-skin="lines"]
+  #group-actions
+  #independent-toggle.stateful-btn[data-state="on"]:hover {
+  background: var(--primary) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-skin="lingdong"] #group-actions #independent-toggle.stateful-btn,
+  html[data-skin="lingdong"]
+      #group-actions
+      #independent-toggle.stateful-btn[data-state="on"],
+  html[data-skin="lingdong"]
+      #group-actions
+      #independent-toggle.stateful-btn.is-expanded,
+  html[data-skin="lingdong"]
+      #group-actions
+      #independent-toggle.stateful-btn::before,
+  html[data-skin="lingdong"] #group-actions #independent-toggle .stateful-text {
+      transition: none !important;
+  }
+}
+html[data-skin="lingdong"]
+  #group-actions
+  #independent-toggle.stateful-btn[data-state="on"].is-expanded {
+  width: 96px !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  padding: 0 12px !important;
+  gap: 6px !important;
+  border-radius: 999px !important;
+}
+@media (min-width: 900px) {
+  html[data-skin="lingdong"]
+      #group-actions
+      #independent-toggle.stateful-btn[data-state="on"].is-expanded {
+      width: 144px !important;
+  }
+}
+html[data-skin="lines"] #group-actions #independent-toggle .stateful-text {
+  max-width: none !important;
+  opacity: 1 !important;
+}
+html[data-skin="lingdong"]
+  #group-actions
+  #independent-toggle.stateful-btn[data-state="on"]:not(.is-expanded)
+  .stateful-text {
+  max-width: 0 !important;
+  opacity: 0 !important;
+}
+html[data-skin="lingdong"]
+  #group-actions
+  #independent-toggle.stateful-btn[data-state="on"].is-expanded
+  .stateful-text-on {
+  max-width: 64px !important;
+  opacity: 1 !important;
+}
+html[data-skin="lines"]
+  #group-panel
+  .group-panel-head
+  .panel-actions
+  #independent-toggle.stateful-btn[data-state="on"] {
+  background: var(--primary) !important;
+  border-color: var(--primary) !important;
+  color: var(--primary-text) !important;
+}
+html[data-skin="lingdong"]
+  #group-panel
+  .group-panel-head
+  .panel-actions
+  #independent-toggle.stateful-btn {
+  width: 36px !important;
+  min-width: 36px !important;
+  max-width: 36px !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  max-height: 36px !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  justify-content: center !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 50% !important;
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  box-shadow: none !important;
+  transition:
+    width 450ms ease-in-out 100ms,
+    height 450ms ease-in-out,
+    border-radius 450ms ease-in-out 100ms,
+    padding-left 450ms ease-in-out 100ms,
+    padding-right 450ms ease 100ms,
+    background-color 350ms ease,
+    box-shadow 450ms ease !important;
+}
+html[data-skin="lingdong"]
+  #group-panel
+  .group-panel-head
+  .panel-actions
+  #independent-toggle.stateful-btn[data-state="on"] {
+  border-color: transparent !important;
+  color: var(--primary-text) !important;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--primary) 28%, transparent),
+    0 5px 14px color-mix(in srgb, var(--primary) 26%, transparent) !important;
+  transition:
+    width 450ms ease-in-out,
+    height 450ms ease-in-out,
+    border-radius 450ms ease-in-out,
+    padding-left 450ms ease-in-out,
+    padding-right 450ms ease,
+    background-color 350ms ease,
+    box-shadow 450ms ease !important;
+}
+html[data-skin="lingdong"]
+  #group-actions
+  #independent-toggle.stateful-btn.is-expanded {
+  width: 96px !important;
+  min-width: 96px !important;
+  max-width: 96px !important;
+  height: 36px !important;
+  padding: 0 12px !important;
+  gap: 6px !important;
+  justify-content: flex-start !important;
+  border-radius: 999px !important;
+}
+@media (min-width: 900px) {
+  html[data-skin="lingdong"]
+      #group-actions
+      #independent-toggle.stateful-btn.is-expanded {
+      width: 120px !important;
+      min-width: 120px !important;
+      max-width: 120px !important;
+  }
+}
+html[data-skin="lingdong"]
+  #group-actions
+  #independent-toggle.stateful-btn[data-state="off"].is-expanded {
+  border-color: var(--border) !important;
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  box-shadow: none !important;
+}
+html[data-skin="lingdong"]
+  #group-actions
+  #independent-toggle
+  .stateful-icon {
+  display: block !important;
+  width: 14px !important;
+  height: 14px !important;
+  flex: none;
+}
+html[data-skin="lingdong"] #group-actions #independent-toggle .stateful-text {
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 12.5px;
+  transition:
+    opacity 150ms ease,
+    max-width 450ms ease 100ms;
+}
+html[data-skin="lingdong"]
+  #group-actions
+  #independent-toggle
+  .stateful-text-follow {
+  display: none !important;
+}
+html[data-skin="lingdong"]
+  #group-actions
+  #independent-toggle.stateful-btn.is-expanded[data-state="on"]
+  .stateful-text-on,
+  html[data-skin="lingdong"]
+  #group-actions
+  #independent-toggle.stateful-btn.is-expanded[data-state="off"]
+  .stateful-text-following {
+  max-width: 64px;
+  opacity: 1;
+  transition:
+    opacity 180ms ease 120ms,
+    max-width 450ms ease;
+}
+html[data-skin="lingdong"]
+  #group-actions
+  #independent-toggle.stateful-btn[data-state="on"]:not(.is-expanded)
+  .stateful-text,
+  html[data-skin="lingdong"]
+  #group-actions
+  #independent-toggle.stateful-btn[data-state="off"]:not(.is-expanded)
+  .stateful-text {
+  max-width: 0 !important;
+  opacity: 0 !important;
+}
+html[data-skin="lingdong"]
+  #group-actions
+  #independent-toggle.stateful-btn::before {
+  opacity: 0;
+}
+html[data-skin="lingdong"]
+  #group-actions
+  #independent-toggle.stateful-btn[data-state="on"]::before {
+  opacity: 1;
+}
+@media (hover: hover) {
+  html[data-skin="lingdong"]
+      #group-actions
+      #independent-toggle.stateful-btn[data-state="off"]:hover {
+      background: var(--surface-2) !important;
+      border-color: var(--border-strong, var(--border)) !important;
+      box-shadow: none !important;
+  }
+  html[data-skin="lingdong"]
+      #group-actions
+      #independent-toggle.stateful-btn[data-state="on"]:hover {
+      filter: brightness(1.05);
+      box-shadow:
+        0 0 0 1px color-mix(in srgb, var(--primary) 32%, transparent),
+        0 8px 18px color-mix(in srgb, var(--primary) 36%, transparent) !important;
+  }
+}
+html[data-skin="lines"]
+  #group-actions
+  #independent-toggle
+  .stateful-icon {
+  display: block !important;
+  width: 12px !important;
+  height: 12px !important;
+  transition: none !important;
+}
+html[data-skin="lines"]
+  #group-actions
+  #independent-toggle
+  .stateful-text-following {
+  display: none !important;
+}
+html[data-skin="lines"]
+  #group-actions
+  #independent-toggle
+  .stateful-text-follow,
+  html[data-skin="lines"]
+  #group-actions
+  #independent-toggle
+  .stateful-text-on {
+  font-size: 12px !important;
+  max-width: none !important;
+  opacity: 1 !important;
+  transition: none !important;
+}
+html[data-skin="lines"]
+  #group-actions
+  #independent-toggle
+  .stateful-text-follow {
+  display: inline;
+}
+html[data-skin="lines"]
+  #group-actions
+  #independent-toggle
+  .stateful-text-on {
+  display: none;
+}
+html[data-skin="lines"]
+  #group-actions
+  #independent-toggle.stateful-btn[data-state="on"]
+  .stateful-text-follow {
+  display: none;
+}
+html[data-skin="lines"]
+  #group-actions
+  #independent-toggle.stateful-btn[data-state="on"]
+  .stateful-text-on {
+  display: inline;
+}
+html[data-skin="lines"]
+  #group-actions
+  #independent-toggle.stateful-btn {
+  width: 74px !important;
+  min-width: 74px !important;
+  max-width: 74px !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  max-height: 36px !important;
+  padding: 0 4px !important;
+  gap: 3px !important;
+  justify-content: center !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 2px !important;
+  background: transparent !important;
+  color: var(--text) !important;
+  box-shadow: none !important;
+  transition: none !important;
+}
+html[data-skin="lines"]
+  #group-actions
+  #independent-toggle.stateful-btn[data-state="on"] {
+  background: var(--primary) !important;
+  border-color: var(--primary) !important;
+  color: var(--primary-text) !important;
+}
+html[data-skin="lines"] #group-actions #independent-toggle.stateful-btn::before {
+  display: none !important;
+}
+html[data-skin="lines"]
+  #group-actions
+  #independent-toggle.stateful-btn[data-state="off"]:hover,
+  html[data-skin="lines"]
+  #group-actions
+  #independent-toggle.stateful-btn[data-state="on"]:hover {
+  filter: none;
+  background: var(--primary) !important;
+}
+html[data-skin="lines"]
+  #group-actions
+  #independent-toggle.stateful-btn[data-state="off"]:hover {
+  background: transparent !important;
+  border-color: var(--border) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-skin="lingdong"]
+      #group-actions
+      #independent-toggle.stateful-btn,
+      html[data-skin="lingdong"]
+      #group-actions
+      #independent-toggle.stateful-btn[data-state="on"],
+      html[data-skin="lingdong"]
+      #group-actions
+      #independent-toggle.stateful-btn.is-expanded,
+      html[data-skin="lingdong"]
+      #group-actions
+      #independent-toggle.stateful-btn::before,
+      html[data-skin="lingdong"] #group-actions #independent-toggle .stateful-icon,
+      html[data-skin="lingdong"] #group-actions #independent-toggle .stateful-text {
+      transition: none !important;
+  }
+}
+html[data-skin="lingdong"]
+  #group-panel
+  .group-panel-head
+  .panel-actions
+  #independent-toggle.stateful-btn.is-expanded {
+  width: 96px !important;
+  min-width: 96px !important;
+  max-width: 96px !important;
+  height: 36px !important;
+  padding: 0 12px !important;
+  gap: 6px !important;
+  justify-content: flex-start !important;
+  border-radius: 999px !important;
+}
+@media (min-width: 900px) {
+  html[data-skin="lingdong"]
+      #group-panel
+      .group-panel-head
+      .panel-actions
+      #independent-toggle.stateful-btn.is-expanded {
+      width: 120px !important;
+      min-width: 120px !important;
+      max-width: 120px !important;
+  }
+}
+html[data-skin="lingdong"]
+  #group-panel
+  .group-panel-head
+  .panel-actions
+  #independent-toggle.stateful-btn[data-state="on"] {
+  background: var(--primary) !important;
+}
+html[data-skin="lingdong"]
+  #group-panel
+  .group-panel-head
+  .panel-actions
+  #independent-toggle.stateful-btn[data-state="off"].is-expanded {
+  background: var(--surface) !important;
+  border-color: var(--border) !important;
+  color: var(--text) !important;
+}
+html[data-skin="lingdong"]
+  #group-actions
+  #independent-toggle.stateful-text,
+  html[data-skin="lingdong"]
+  #group-actions
+  #independent-toggle.stateful-btn[data-state="on"] .stateful-text,
+  html[data-skin="lingdong"]
+  #group-actions
+  #independent-toggle.stateful-btn[data-state="off"] .stateful-text {
+  display: inline-block !important;
+  max-width: 0 !important;
+  opacity: 0 !important;
+  overflow: hidden !important;
+  white-space: nowrap;
+}
+html[data-skin="lingdong"]
+  #group-actions
+  #independent-toggle .stateful-text-follow {
+  display: none !important;
+}
+html[data-skin="lingdong"]
+  #group-actions
+  #independent-toggle.stateful-btn.is-expanded[data-state="on"]
+  .stateful-text-on,
+  html[data-skin="lingdong"]
+  #group-actions
+  #independent-toggle.stateful-btn.is-expanded[data-state="off"]
+  .stateful-text-following {
+  display: inline-block !important;
+  max-width: 64px !important;
+  opacity: 1 !important;
+}
+html[data-skin="lingdong"]
+  #group-actions
+  #independent-toggle.stateful-btn[data-state="on"]:not(.is-expanded)
+  .stateful-text,
+  html[data-skin="lingdong"]
+  #group-actions
+  #independent-toggle.stateful-btn[data-state="off"]:not(.is-expanded)
+  .stateful-text {
+  max-width: 0 !important;
+  opacity: 0 !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-skin="lingdong"]
+      #group-panel
+      .group-panel-head
+      .panel-actions
+      #independent-toggle.stateful-btn,
+      html[data-skin="lingdong"]
+      #group-panel
+      .group-panel-head
+      .panel-actions
+      #independent-toggle.stateful-btn[data-state="on"],
+      html[data-skin="lingdong"]
+      #group-panel
+      .group-panel-head
+      .panel-actions
+      #independent-toggle.stateful-btn.is-expanded,
+      html[data-skin="lingdong"]
+      #group-panel
+      .group-panel-head
+      .panel-actions
+      #independent-toggle.stateful-btn::before,
+      html[data-skin="lingdong"]
+      #group-actions
+      #independent-toggle
+      .stateful-icon,
+      html[data-skin="lingdong"] #group-actions #independent-toggle .stateful-text {
+      transition: none !important;
+  }
+}
+html[data-skin="lingdong"]
+  #group-panel
+  .group-panel-head
+  .panel-actions
+  #independent-toggle.stateful-btn.is-expanded {
+  min-width: 0 !important;
+  max-width: none !important;
+}
+html[data-skin="lingdong"]
+  #group-panel
+  .group-panel-head
+  .panel-actions
+  #independent-toggle.stateful-btn,
+  html[data-skin="lingdong"]
+  #group-panel
+  .group-panel-head
+  .panel-actions
+  #independent-toggle.stateful-btn[data-state="on"],
+  html[data-skin="lingdong"]
+  #group-panel
+  .group-panel-head
+  .panel-actions
+  #independent-toggle.stateful-btn.is-expanded {
+  min-width: 0 !important;
+  max-width: none !important;
+}
+html[data-skin="lingdong"]
+  #group-actions
+  #independent-toggle.stateful-btn.is-expanded {
+  padding: 0 10px !important;
+  gap: 4px !important;
+}
+html[data-skin="lingdong"]
+  #group-actions
+  #independent-toggle.stateful-btn.is-expanded
+  .stateful-text-on,
+  html[data-skin="lingdong"]
+  #group-actions
+  #independent-toggle.stateful-btn.is-expanded
+  .stateful-text-following {
+  max-width: none !important;
+  flex: none;
+}
+html[data-skin="lingdong"]
+  #group-actions
+  #independent-toggle.stateful-btn.is-expanded
+  .stateful-text-on,
+  html[data-skin="lingdong"]
+  #group-actions
+  #independent-toggle.stateful-btn.is-expanded
+  .stateful-text-following {
+  flex: none;
+}
+html[data-skin="lingdong"]
+  #group-actions
+  #independent-toggle.stateful-btn.is-expanded[data-state="on"]
+  .stateful-text-on,
+  html[data-skin="lingdong"]
+  #group-actions
+  #independent-toggle.stateful-btn.is-expanded[data-state="off"]
+  .stateful-text-following {
+  max-width: none !important;
+  opacity: 1 !important;
+}
+html[data-skin="lingdong"]
+  #group-actions
+  #independent-toggle.stateful-btn.is-expanded[data-state="on"]
+  .stateful-text-following,
+  html[data-skin="lingdong"]
+  #group-actions
+  #independent-toggle.stateful-btn.is-expanded[data-state="off"]
+  .stateful-text-on {
+  max-width: 0 !important;
+  opacity: 0 !important;
+}
+html[data-skin="lingdong"]
+  #group-actions
+  #independent-toggle
+  .stateful-icon {
+  width: 16px !important;
+  height: 16px !important;
+}
+html[data-skin="lingdong"]
+  #group-actions
+  #independent-toggle
+  svg.morph-icon {
+  stroke-width: 1.8;
+}
+html[data-skin="lingdong"]
+  #group-panel
+  .group-panel-head
+  .panel-actions
+  #independent-toggle.stateful-btn,
+  html[data-skin="lingdong"]
+  #group-panel
+  .group-panel-head
+  .panel-actions
+  #independent-toggle.stateful-btn[data-state="on"] {
+  justify-content: flex-start !important;
+  padding: 0 0 0 10px !important;
+}
+html[data-skin="lingdong"]
+  #group-actions
+  #independent-toggle.stateful-btn.is-expanded {
+  justify-content: flex-start !important;
+  padding: 0 10px !important;
+}
+html[data-skin="lingdong"]
+  #group-panel
+  .group-panel-head
+  .panel-actions
+  #independent-toggle.stateful-btn[data-state="off"].is-expanded {
+  padding: 0 10px !important;
+}
+html[data-skin="lingdong"]
+  #group-panel
+  .group-panel-head
+  .panel-actions
+  #independent-toggle.stateful-btn,
+  html[data-skin="lingdong"]
+  #group-panel
+  .group-panel-head
+  .panel-actions
+  #independent-toggle.stateful-btn[data-state="on"] {
+  justify-content: center !important;
+  padding: 0 !important;
+}
+html[data-skin="lingdong"]
+  #group-actions
+  #independent-toggle.stateful-btn.is-expanded {
+  justify-content: center !important;
+  padding: 0 10px !important;
+}
+html[data-skin="lingdong"]
+  #group-actions
+  #independent-toggle.stateful-btn[data-state="off"].is-expanded {
+  justify-content: center !important;
+  padding: 0 10px !important;
+}
+html[data-skin="lingdong"] #group-actions #independent-toggle .stateful-text {
+  display: inline-flex !important;
+  align-items: center;
+  line-height: 1;
+}
+html[data-skin="lingdong"]
+  #group-actions
+  #independent-toggle
+  .stateful-text {
+  position: absolute !important;
+  width: 0 !important;
+  max-width: 0 !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none;
+  margin: 0 !important;
+  flex: none !important;
+}
+html[data-skin="lingdong"]
+  #group-panel
+  .group-panel-head
+  .panel-actions
+  #independent-toggle.stateful-btn,
+  html[data-skin="lingdong"]
+  #group-panel
+  .group-panel-head
+  .panel-actions
+  #independent-toggle.stateful-btn[data-state="on"],
+  html[data-skin="lingdong"]
+  #group-panel
+  .group-panel-head
+  .panel-actions
+  #independent-toggle.stateful-btn.is-expanded,
+  html[data-skin="lingdong"]
+  #group-panel
+  .group-panel-head
+  .panel-actions
+  #independent-toggle.stateful-btn[data-state="off"].is-expanded {
+  justify-content: center !important;
+}
+html[data-skin="lingdong"]
+  #group-actions
+  #independent-toggle.stateful-btn.is-expanded[data-state="on"]
+  .stateful-text-on,
+  html[data-skin="lingdong"]
+  #group-actions
+  #independent-toggle.stateful-btn.is-expanded[data-state="off"]
+  .stateful-text-following {
+  position: static !important;
+  width: auto !important;
+  max-width: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto;
+  flex: none !important;
+}
+html[data-skin="lingdong"]
+  #group-actions
+  #independent-toggle
+  .stateful-text-follow {
+  display: none !important;
+}
+html[data-skin="lines"] #group-actions #independent-toggle .stateful-text {
+  position: absolute !important;
+  width: 0 !important;
+  max-width: 0 !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  flex: none !important;
+}
+html[data-skin="lines"]
+  #group-actions
+  #independent-toggle.stateful-btn[data-state="off"]
+  .stateful-text-follow,
+  html[data-skin="lines"]
+  #group-actions
+  #independent-toggle.stateful-btn[data-state="on"]
+  .stateful-text-on {
+  position: static !important;
+  width: auto !important;
+  max-width: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  flex: none !important;
+}
+html[data-skin="lines"]
+  #group-actions
+  #independent-toggle
+  .stateful-text-following {
+  display: none !important;
+}
+html[data-skin="lingdong"]
+  #group-panel
+  .group-panel-head
+  .panel-actions
+  #independent-toggle.stateful-btn,
+  html[data-skin="lingdong"]
+  #group-panel
+  .group-panel-head
+  .panel-actions
+  #independent-toggle.stateful-btn[data-state="on"] {
+  justify-content: flex-start !important;
+  padding: 0 0 0 9px !important;
+}
+html[data-skin="lingdong"]
+  #group-actions
+  #independent-toggle.stateful-btn.is-expanded,
+  html[data-skin="lingdong"]
+  #group-actions
+  #independent-toggle.stateful-btn[data-state="off"].is-expanded {
+  justify-content: flex-start !important;
+  padding: 0 10px !important;
+}
+html[data-skin="lingdong"] #group-actions #independent-toggle .stateful-text {
+  display: none !important;
+  position: static !important;
+  width: auto !important;
+  max-width: 0 !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+html[data-skin="lingdong"]
+  #group-actions
+  #independent-toggle.stateful-btn.is-expanded[data-state="on"]
+  .stateful-text-on,
+  html[data-skin="lingdong"]
+  #group-actions
+  #independent-toggle.stateful-btn.is-expanded[data-state="off"]
+  .stateful-text-following {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  max-width: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  text-align: center;
+  line-height: 1;
+}
+html[data-skin="lingdong"]
+  #group-actions
+  #independent-toggle
+  .stateful-text-follow {
+  display: none !important;
+}
+html[data-skin="lingdong"]
+  #group-panel
+  .group-panel-head
+  .panel-actions
+  #independent-toggle.stateful-btn.is-expanded,
+  html[data-skin="lingdong"]
+  #group-panel
+  .group-panel-head
+  .panel-actions
+  #independent-toggle.stateful-btn[data-state="off"].is-expanded {
+  justify-content: flex-start !important;
+  padding: 0 10px !important;
+}
+html[data-skin="lingdong"]
+  #group-panel
+  .group-panel-head
+  .panel-actions
+  #independent-toggle.stateful-btn:not(.is-expanded)
+  .stateful-text {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+html[data-skin="lingdong"]
+  #group-panel
+  .group-panel-head
+  .panel-actions
+  #independent-toggle.stateful-btn.is-expanded
+  .stateful-text-follow,
+  html[data-skin="lingdong"]
+  #group-panel
+  .group-panel-head
+  .panel-actions
+  #independent-toggle.stateful-btn.is-expanded[data-state="on"]
+  .stateful-text-following,
+  html[data-skin="lingdong"]
+  #group-panel
+  .group-panel-head
+  .panel-actions
+  #independent-toggle.stateful-btn.is-expanded[data-state="off"]
+  .stateful-text-on {
+  display: none !important;
+}
+html[data-skin="lingdong"]
+  #group-panel
+  .group-panel-head
+  .panel-actions
+  #independent-toggle.stateful-btn.is-expanded[data-state="on"]
+  .stateful-text-on,
+  html[data-skin="lingdong"]
+  #group-panel
+  .group-panel-head
+  .panel-actions
+  #independent-toggle.stateful-btn.is-expanded[data-state="off"]
+  .stateful-text-following {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  flex-grow: 1 !important;
+  min-width: 0;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+html[data-skin="lines"] {
+  scrollbar-width: none;
+  scrollbar-gutter: auto;
+}
+html[data-skin="lines"]::-webkit-scrollbar,
+html[data-skin="lines"] #main-pane::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+html[data-skin="lines"] #main-pane {
+  scrollbar-width: none;
+}
+html[data-skin="lines"] .form-row:has(select) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 190px;
+  align-items: center;
+  column-gap: 8px;
+}
+@media (max-width: 560px) {
+  html[data-skin="lines"] .form-row:has(select) {
+      grid-template-columns: minmax(0, 1fr) 150px;
+  }
+}
+html[data-skin="lines"] .form-row:has(select) > .control {
+  justify-content: flex-end;
+  min-width: 0;
+}
+html[data-skin="lines"] .form-row:has(select) .control select {
+  width: 100%;
+  min-width: 0;
+}
+html[data-skin="lines"] .form-row:has(select) > .row-hint {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+html[data-skin="lines"] .groups-layout {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+html[data-skin="lines"] #group-form,
+html[data-skin="lines"] #global-form {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+html[data-skin="lines"] * {
+  scrollbar-width: none;
+}
+html[data-skin="lines"] *::-webkit-scrollbar {
+  width: 0 !important;
+  height: 0 !important;
+  display: none !important;
+}
+html[data-skin="lines"] .tabs-row {
+  margin: 8px 0 12px !important;
+  padding: 0 12px !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 2px !important;
+  background: var(--surface) !important;
+}
+html[data-skin="lingdong"] .switch input:checked + .slider {
+  background: linear-gradient(
+    135deg,
+    var(--primary) 0%,
+    color-mix(in srgb, var(--primary) 72%, #000) 100%
+  ) !important;
+}
+html[data-skin="lingdong"] .switch input:checked + .slider {
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--primary) 28%, transparent),
+    0 5px 14px color-mix(in srgb, var(--primary) 26%, transparent) !important;
+}
+html[data-skin="lingdong"] body[data-theme="light"] {
+  --primary: #12705c;
+}
+html[data-skin="lingdong"]
+  :is(#save-group, #save-global) {
+  background: linear-gradient(
+    135deg,
+    var(--primary) 0%,
+    color-mix(in srgb, var(--primary) 72%, #000) 100%
+  ) !important;
+  border-color: transparent !important;
+  color: var(--primary-text) !important;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--primary) 28%, transparent),
+    0 5px 14px color-mix(in srgb, var(--primary) 26%, transparent) !important;
+}
+html[data-skin="lingdong"]
+  :is(#reset-group, #reset-global) {
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--primary) 28%, transparent),
+    0 5px 14px color-mix(in srgb, var(--primary) 26%, transparent) !important;
+}
+html[data-skin="lingdong"] .switch input:checked + .slider {
+  box-shadow:
+    0 0 0 1px var(--border),
+    0 5px 14px color-mix(in srgb, var(--border) 78%, transparent) !important;
+}
+html[data-skin="lingdong"]
+  #group-actions
+  #independent-toggle.stateful-btn[data-state="on"] {
+  box-shadow:
+    0 0 0 1px var(--border),
+    0 5px 14px color-mix(in srgb, var(--border) 78%, transparent) !important;
+}
+html[data-skin="lingdong"]
+  :is(#save-group, #save-global, #reset-group, #reset-global) {
+  box-shadow:
+    0 0 0 1px var(--border),
+    0 5px 14px color-mix(in srgb, var(--border) 78%, transparent) !important;
+}
+html[data-skin="lingdong"]
+  #group-panel
+  .group-panel-head
+  .panel-actions
+  #independent-toggle.stateful-btn[data-state="on"] {
+  box-shadow:
+    0 0 0 1px var(--border),
+    0 5px 14px color-mix(in srgb, var(--border) 78%, transparent) !important;
+}
+html[data-skin="lingdong"] body[data-theme="light"] {
+  --primary: #1d7e69;
+}
+html[data-skin="lingdong"] body[data-theme="light"] .switch input:checked + .slider,
+html[data-skin="lingdong"] body[data-theme="light"]
+  :is(#save-group, #save-global, #reset-group, #reset-global) {
+  box-shadow:
+    0 0 0 1px #c9c9d1,
+    0 5px 14px rgba(15, 23, 42, 0.14) !important;
+}
+html[data-skin="lingdong"] body[data-theme="light"]
+  #group-panel
+  .group-panel-head
+  .panel-actions
+  #independent-toggle.stateful-btn[data-state="on"] {
+  box-shadow:
+    0 0 0 1px #c9c9d1,
+    0 5px 14px rgba(15, 23, 42, 0.14) !important;
+}
+html[data-skin="lingdong"] body[data-theme="light"] .switch input:checked + .slider,
+html[data-skin="lingdong"] body[data-theme="dark"] .switch input:checked + .slider {
+  box-shadow: none !important;
+}
+html[data-skin="lingdong"] body[data-theme="light"]
+  :is(#save-group, #save-global, #reset-group, #reset-global) {
+  box-shadow:
+    0 0 0 0.5px rgba(15, 23, 42, 0.18),
+    0 2px 6px rgba(15, 23, 42, 0.16),
+    0 8px 18px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
+}
+html[data-skin="lingdong"] body[data-theme="dark"]
+  :is(#save-group, #save-global, #reset-group, #reset-global) {
+  box-shadow:
+    0 0 0 0.5px rgba(255, 255, 255, 0.22),
+    0 3px 10px rgba(0, 0, 0, 0.55),
+    0 0 16px color-mix(in srgb, var(--primary) 26%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+}
+html[data-skin="lingdong"] body[data-theme="light"]
+  #group-panel
+  .group-panel-head
+  .panel-actions
+  #independent-toggle.stateful-btn[data-state="on"] {
+  box-shadow:
+    0 0 0 0.5px rgba(15, 23, 42, 0.18),
+    0 2px 6px rgba(15, 23, 42, 0.16),
+    0 8px 18px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
+}
+html[data-skin="lingdong"] body[data-theme="dark"]
+  #group-panel
+  .group-panel-head
+  .panel-actions
+  #independent-toggle.stateful-btn[data-state="on"] {
+  box-shadow:
+    0 0 0 0.5px rgba(255, 255, 255, 0.22),
+    0 3px 10px rgba(0, 0, 0, 0.55),
+    0 0 16px color-mix(in srgb, var(--primary) 26%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+}
+html[data-skin="lingdong"] body[data-theme="dark"]
+  :is(#reset-group, #reset-global) {
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.3) !important;
+}
+html[data-skin="lingdong"] {
+  scrollbar-gutter: auto;
+}
+html[data-skin="lingdong"]::-webkit-scrollbar,
+html[data-skin="lingdong"] body::-webkit-scrollbar {
+  width: 0 !important;
+  height: 0 !important;
+  display: none !important;
+}
+html[data-skin="lingdong"] .main-pane {
+  min-height: 100dvh;
+}
+body.drawer-closing {
+  overflow: hidden;
+}
+html[data-skin="lingdong"] .main-pane.is-closing {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 0;
+  box-shadow: var(--shadow-push);
+}
+html[data-skin="lingdong"] .main-pane,
+html[data-skin="lingdong"] .floating-controls {
+  transform-origin: left top;
+}
+html[data-skin="lingdong"] .main-pane.is-pushed {
+  transform: translateX(var(--drawer-w)) translateY(2.5vh) scale(var(--pane-scale));
+}
+@media (max-width: 899px) {
+  html[data-skin="lingdong"] body.drawer-open .floating-controls,
+  html[data-skin="lingdong"] body.detail-open .floating-controls {
+      transform: translateX(var(--drawer-w)) translateY(2.5vh) scale(var(--pane-scale));
+  }
+}
+html[data-skin="lingdong"] body.drawer-open .sticky-head {
+  z-index: 95;
+}
+*,
+*::before,
+*::after {
+  -webkit-tap-highlight-color: transparent;
+}
+::selection {
+  background: transparent;
+  color: inherit;
+}
+.empty-state .empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+html[data-skin="lingdong"] .switch {
+  user-select: none;
+  -webkit-user-select: none;
+}
+html[data-skin="lingdong"] .switch .slider::before {
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #f9fafc 55%,
+    #f1f3f7 72%,
+    #e6e9f0 100%
+  );
+  box-shadow:
+    0 5px 12px rgba(15, 22, 35, 0.24),
+    0 1px 3px rgba(15, 22, 35, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.05);
+  transition:
+    transform 0.42s cubic-bezier(0.18, 1.42, 0.32, 1),
+    width 0.12s ease,
+    box-shadow 0.2s ease;
+  will-change: transform, width;
+}
+html[data-skin="lingdong"] .switch:active .slider::before {
+  width: 32px;
+}
+html[data-skin="lingdong"] .switch:active input:checked + .slider::before {
+  transform: translateX(15px);
+}
+html[data-skin="lingdong"] .switch .slider {
+  background: linear-gradient(180deg, #ced2da 0%, #dfe2e8 55%, #e9ecf1 100%) !important;
+  box-shadow:
+    inset 0 1px 2px rgba(15, 23, 42, 0.14),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.5),
+    0 1px 2px rgba(15, 23, 42, 0.1);
+  transition: background 0.24s ease, box-shadow 0.24s ease;
+}
+html[data-skin="lingdong"] .switch input:checked + .slider {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--primary) 82%, #ffffff) 0%,
+    var(--primary) 52%,
+    color-mix(in srgb, var(--primary) 78%, #000000) 100%
+  ) !important;
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.16),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.22),
+    0 1px 2px rgba(15, 23, 42, 0.12);
+}
+html[data-skin="lingdong"] .switch .slider::before {
+  z-index: 2;
+  background:
+    radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 42%),
+    linear-gradient(180deg, #ffffff 0%, #f8f9fb 62%, #e8ebf1 100%);
+  box-shadow:
+    0 6px 14px rgba(15, 22, 35, 0.26),
+    0 2px 4px rgba(15, 22, 35, 0.16),
+    inset 0 1px 1px rgba(255, 255, 255, 0.98),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.05);
+}
+html[data-skin="lingdong"] .switch .slider::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  right: 14px;
+  width: 4px;
+  height: 4px;
+  border: 1.5px solid #7a808d;
+  border-radius: 50%;
+  opacity: 0.4;
+  transform: translateY(-50%);
+  transition: all 0.24s ease;
+}
+html[data-skin="lingdong"] .switch input:checked + .slider::after {
+  left: 14px;
+  right: auto;
+  width: 2px;
+  height: 8px;
+  border: 0;
+  border-radius: 1px;
+  background: rgba(255, 255, 255, 0.78);
+  opacity: 0.9;
+}
+html[data-skin="lingdong"] body[data-theme] .switch .slider {
+  background: linear-gradient(180deg, #ced2da 0%, #dfe2e8 55%, #e9ecf1 100%) !important;
+  box-shadow:
+    inset 0 1px 2px rgba(15, 23, 42, 0.14),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.5),
+    0 1px 2px rgba(15, 23, 42, 0.1) !important;
+}
+html[data-skin="lingdong"] body[data-theme] .switch input:checked + .slider {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--primary) 82%, #ffffff) 0%,
+    var(--primary) 52%,
+    color-mix(in srgb, var(--primary) 78%, #000000) 100%
+  ) !important;
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.16),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.22),
+    0 1px 2px rgba(15, 23, 42, 0.12) !important;
+}
+html[data-skin="lingdong"] .switch {
+  width: 50px;
+  height: 28px;
+}
+html[data-skin="lingdong"] .switch .slider::before {
+  width: 24px;
+  height: 24px;
+  left: 2px;
+  top: 2px;
+}
+html[data-skin="lingdong"] .switch input:checked + .slider::before {
+  transform: translateX(22px);
+}
+html[data-skin="lingdong"] .switch:active .slider::before {
+  width: 30px;
+}
+html[data-skin="lingdong"] .switch:active input:checked + .slider::before {
+  transform: translateX(16px);
+}
+html[data-skin="lingdong"] .switch .slider::after {
+  right: 11px;
+  width: 3px;
+  height: 3px;
+}
+html[data-skin="lingdong"] .switch input:checked + .slider::after {
+  left: 11px;
+  height: 7px;
+}
+html[data-skin="lingdong"] body[data-theme] .switch input:checked + .slider {
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.16),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.22),
+    0 1px 2px rgba(15, 23, 42, 0.12),
+    0 0 14px color-mix(in srgb, var(--primary) 20%, transparent) !important;
+}
+html[data-skin="lingdong"] .nav-item.active {
+  position: relative;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--primary) 52%, transparent) !important;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--primary) 82%, #ffffff) 0%,
+    var(--primary) 52%,
+    color-mix(in srgb, var(--primary) 80%, #000000) 100%
+  ) !important;
+  color: #ffffff !important;
+  box-shadow:
+    0 4px 14px color-mix(in srgb, var(--primary) 26%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24) !important;
+}
+html[data-skin="lingdong"] body[data-theme="dark"] .nav-item.active {
+  border-color: color-mix(in srgb, var(--primary) 45%, transparent) !important;
+  color: #04120e !important;
+  box-shadow:
+    0 4px 16px color-mix(in srgb, var(--primary) 24%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+}
+html[data-skin="lingdong"] .nav-item.active .icon {
+  color: inherit !important;
+}
+html[data-skin="lingdong"] .switch .slider::before {
+  transition:
+    transform 0.42s cubic-bezier(0.18, 1.42, 0.32, 1),
+    width 0.12s ease,
+    box-shadow 0.2s ease !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-skin="lingdong"] .switch .slider::before {
+      transition-duration: 0.42s, 0.12s, 0.2s !important;
+  }
+}
+html[data-skin="lingdong"] .switch input:not(:checked) + .slider::before {
+  transform: translateX(0);
+}
+html[data-skin="lingdong"] .collapse-popover {
+  position: fixed;
+  z-index: 60;
+  max-height: 50vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: color-mix(in srgb, #ecf4ff 8%, var(--surface));
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.14);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-10px) scale(0.95);
+  transform-origin: top center;
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s cubic-bezier(0.32, 0.72, 0, 1);
+}
+html[data-skin="lingdong"] .collapse-popover.is-above {
+  transform-origin: bottom center;
+}
+html[data-skin="lingdong"] .collapse-popover.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+html[data-skin="lingdong"] .collapse-popover .fold-body {
+  display: block;
+  padding: 2px 8px 8px;
+  border-top: 0;
+}
+html[data-skin="lingdong"] .collapse-popover .fold-body .form-group,
+html[data-skin="lingdong"] .collapse-popover .fold-body .form-group.section-card {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+html[data-skin="lingdong"] .fold-card.is-popover-open > .fold-head::after {
+  transform: rotate(225deg);
+}
+html[data-skin="lingdong"] .fold-card.is-popover-open {
+  border-color: color-mix(in srgb, var(--primary) 28%, var(--border));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 9%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-skin="lingdong"] .collapse-popover {
+      transition-duration: 0.01s !important;
+  }
+}
+html[data-skin="lingdong"] body[data-theme="dark"] .collapse-popover {
+  background: color-mix(in srgb, #ecf4ff 8%, var(--surface));
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.42);
+}
+html[data-skin="lingdong"] .collapse-popover .fold-body > .form-group,
+html[data-skin="lingdong"] .collapse-popover .fold-body > .form-group.section-card,
+html[data-skin="lingdong"] .collapse-popover .fold-body > .group-card {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+html[data-skin="lingdong"] .collapse-popover [data-perm-row] {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) 150px !important;
+  align-items: center !important;
+  column-gap: 10px !important;
+}
+html[data-skin="lingdong"] .collapse-popover [data-perm-row] > label {
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+html[data-skin="lingdong"] .collapse-popover [data-perm-row] > .control {
+  min-width: 0;
+  width: 100%;
+  grid-column: 2;
+}
+html[data-skin="lingdong"] .collapse-popover [data-perm-row] select {
+  width: 100%;
+  min-width: 0;
+}
+@media (max-width: 380px) {
+  html[data-skin="lingdong"] .collapse-popover [data-perm-row] {
+      grid-template-columns: minmax(0, 1fr) 128px !important;
+  }
+}
+html[data-skin="lingdong"] .collapse-popover {
+  scrollbar-gutter: stable;
+}
+html[data-skin="lingdong"] .collapse-popover .fold-body {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+html[data-skin="lingdong"] .collapse-popover {
+  scrollbar-width: none !important;
+}
+html[data-skin="lingdong"] .collapse-popover::-webkit-scrollbar {
+  width: 0 !important;
+  height: 0 !important;
+}
+.collapse-scrollbar {
+  position: fixed;
+  z-index: 61;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.16s ease;
+}
+.collapse-scrollbar.is-visible {
+  opacity: 1;
+}
+.collapse-scrollbar-thumb {
+  display: block;
+  min-height: 30px;
+  box-sizing: border-box;
+}
+html[data-skin="lingdong"] .collapse-popover {
+  max-height: none !important;
+  overflow: hidden !important;
+}
+html[data-skin="lingdong"] .collapse-scroll {
+  max-height: 50vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+html[data-skin="lingdong"] .collapse-scroll::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+html[data-skin="lingdong"] .collapse-scroll .fold-body {
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+html[data-skin="lingdong"] .collapse-scroll.can-scroll-up {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22px);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 22px);
+}
+html[data-skin="lingdong"] .collapse-scroll.can-scroll-down {
+  -webkit-mask-image: linear-gradient(to top, transparent 0, #000 22px);
+  mask-image: linear-gradient(to top, transparent 0, #000 22px);
+}
+html[data-skin="lingdong"] .collapse-scroll.can-scroll-up.can-scroll-down {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 22px,
+    #000 calc(100% - 22px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 22px,
+    #000 calc(100% - 22px),
+    transparent 100%
+  );
+}
+html[data-skin="lingdong"]::-webkit-scrollbar,
+html[data-skin="lingdong"] body::-webkit-scrollbar,
+html[data-skin="lingdong"] #main-pane::-webkit-scrollbar,
+html[data-skin="lingdong"] .drawer-groups::-webkit-scrollbar {
+  width: 4px !important;
+  height: 4px !important;
+  display: block !important;
+}
+html[data-skin="lingdong"]::-webkit-scrollbar-track,
+html[data-skin="lingdong"] body::-webkit-scrollbar-track,
+html[data-skin="lingdong"] #main-pane::-webkit-scrollbar-track,
+html[data-skin="lingdong"] .drawer-groups::-webkit-scrollbar-track {
+  background: transparent;
+}
+html[data-skin="lingdong"]::-webkit-scrollbar-thumb,
+html[data-skin="lingdong"] body::-webkit-scrollbar-thumb,
+html[data-skin="lingdong"] #main-pane::-webkit-scrollbar-thumb,
+html[data-skin="lingdong"] .drawer-groups::-webkit-scrollbar-thumb {
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text-2) 26%, transparent);
+  box-shadow: inset 0 0 0 0.5px color-mix(in srgb, var(--text-2) 34%, transparent);
+}
+html[data-skin="lingdong"]::-webkit-scrollbar-thumb:hover,
+html[data-skin="lingdong"] body::-webkit-scrollbar-thumb:hover,
+html[data-skin="lingdong"] #main-pane::-webkit-scrollbar-thumb:hover,
+html[data-skin="lingdong"] .drawer-groups::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--text-2) 40%, transparent);
+}
+.collapse-scrollbar,
+.collapse-scrollbar-thumb {
+  width: 3px;
+}
+.collapse-scrollbar-thumb {
+  border: 0;
+  border-radius: 3px;
+  background: rgba(60, 60, 67, 0.32);
+  box-shadow: none;
+}
+body[data-theme="dark"] .collapse-scrollbar-thumb {
+  background: rgba(235, 235, 245, 0.38);
+  box-shadow: none;
+}
+html[data-skin="lingdong"]::-webkit-scrollbar,
+html[data-skin="lingdong"] body::-webkit-scrollbar,
+html[data-skin="lingdong"] #main-pane::-webkit-scrollbar,
+html[data-skin="lingdong"] .drawer-groups::-webkit-scrollbar {
+  width: 3px !important;
+  height: 3px !important;
+}
+html[data-skin="lingdong"]::-webkit-scrollbar-thumb,
+html[data-skin="lingdong"] body::-webkit-scrollbar-thumb,
+html[data-skin="lingdong"] #main-pane::-webkit-scrollbar-thumb,
+html[data-skin="lingdong"] .drawer-groups::-webkit-scrollbar-thumb {
+  border: 0;
+  border-radius: 3px;
+  background: rgba(60, 60, 67, 0.32);
+  box-shadow: none;
+}
+html[data-skin="lingdong"] body[data-theme="dark"]::-webkit-scrollbar-thumb,
+html[data-skin="lingdong"] body[data-theme="dark"] #main-pane::-webkit-scrollbar-thumb,
+html[data-skin="lingdong"] body[data-theme="dark"] .drawer-groups::-webkit-scrollbar-thumb {
+  background: rgba(235, 235, 245, 0.38);
+}
+html[data-skin="lingdong"] .group-items-scroll::-webkit-scrollbar {
+  width: 3px;
+  height: 3px;
+}
+html[data-skin="lingdong"] .group-items-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+html[data-skin="lingdong"] .group-items-scroll::-webkit-scrollbar-thumb {
+  border: 0;
+  border-radius: 3px;
+  background: rgba(60, 60, 67, 0.32);
+}
+body[data-theme="dark"][data-skin="lingdong"] .group-items-scroll::-webkit-scrollbar-thumb {
+  background: rgba(235, 235, 245, 0.38);
+}
+html[data-skin="lingdong"] .group-items-scroll.can-scroll-up,
+html[data-skin="lingdong"] .drawer-groups.can-scroll-up {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 20px);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 20px);
+}
+html[data-skin="lingdong"] .group-items-scroll.can-scroll-down,
+html[data-skin="lingdong"] .drawer-groups.can-scroll-down {
+  -webkit-mask-image: linear-gradient(to top, transparent 0, #000 20px);
+  mask-image: linear-gradient(to top, transparent 0, #000 20px);
+}
+html[data-skin="lingdong"] .group-items-scroll.can-scroll-up.can-scroll-down,
+html[data-skin="lingdong"] .drawer-groups.can-scroll-up.can-scroll-down {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 20px,
+    #000 calc(100% - 20px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 20px,
+    #000 calc(100% - 20px),
+    transparent 100%
+  );
+}
+html[data-skin="lingdong"] .drawer-groups::-webkit-scrollbar {
+  width: 3px;
+  height: 3px;
+}
+html[data-skin="lingdong"] .drawer-groups::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 6px 0;
+}
+html[data-skin="lingdong"] .drawer-groups::-webkit-scrollbar-thumb {
+  border: 0;
+  border-radius: 3px;
+  background: rgba(60, 60, 67, 0.32);
+}
+body[data-theme="dark"][data-skin="lingdong"] .drawer-groups::-webkit-scrollbar-thumb {
+  background: rgba(235, 235, 245, 0.38);
+}
+html[data-skin="lingdong"] .group-items-scroll {
+  margin-right: -6px;
+}
+html[data-skin="lingdong"] .group-items {
+  padding-right: 6px;
+}
+html[data-skin="lingdong"] .drawer-groups {
+  margin-right: -6px;
+  padding-right: 6px;
+}
+html[data-skin="lingdong"] .drawer-groups::-webkit-scrollbar {
+  width: 3px !important;
+  height: 3px !important;
+}
+html[data-skin="lingdong"] .drawer-groups::-webkit-scrollbar-track {
+  background: transparent !important;
+  margin: 6px 0;
+}
+html[data-skin="lingdong"] .drawer-groups::-webkit-scrollbar-thumb {
+  border: 0 !important;
+  border-radius: 3px !important;
+  background: rgba(60, 60, 67, 0.32) !important;
+}
+body[data-theme="dark"][data-skin="lingdong"] .drawer-groups::-webkit-scrollbar-thumb {
+  background: rgba(235, 235, 245, 0.38) !important;
+}
+html[data-skin="lingdong"] .collapse-popover {
+  border: 3px solid color-mix(in srgb, var(--border) 76%, var(--text-2) 24%);
+}
+html[data-skin="lingdong"] .drawer-groups {
+  scrollbar-gutter: stable;
+}
+html[data-skin="lingdong"] .drawer-groups::-webkit-scrollbar {
+  width: 0 !important;
+  height: 0 !important;
+}
+html[data-skin="lingdong"] .drawer-groups.is-scrolling::-webkit-scrollbar {
+  width: 3px !important;
+  height: 3px !important;
+}
+.strip-scroll {
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 18px,
+    #000 calc(100% - 18px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 18px,
+    #000 calc(100% - 18px),
+    transparent 100%
+  );
+}
+.strip-scroll::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+html[data-skin="lines"] .group-pill {
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 68px;
+  max-width: none;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font-size: 13px;
+}
+html[data-skin="lines"] .group-pill .mini-avatar {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+}
+html[data-skin="lines"] .group-pill > span {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
+}
+html[data-skin="lines"] .group-pill:hover {
+  border-color: transparent;
+  background: transparent;
+  color: var(--primary);
+}
+html[data-skin="lines"] .group-pill .mini-avatar {
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+}
+html {
+  background-color: var(--bg);
+}
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+.main-pane.is-pushed {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+.main-pane.is-pushed,
+.main-pane.is-closing {
+  height: 100vh !important;
+  min-height: 100vh !important;
+}
+html,
+body {
+  min-height: 100vh;
+}

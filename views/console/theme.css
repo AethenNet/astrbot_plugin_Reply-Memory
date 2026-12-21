@@ -1,0 +1,564 @@
+/*
+ * ActiveReply 控制台 · 插件适配与润色层（按 astrbot-plugin-ui-template 约定）
+ * 加载顺序：styles.css → styles-lines.css → admin.css → theme.css
+ * 只放插件特有的兼容规则与细节润色，不改业务逻辑。
+ */
+
+/* 1. 线条皮肤的下拉行沿用「左标签、右控件、左下说明」自适应排布：
+ *    模板 admin.css 的固定 150/190px 下拉列在 390px 手机屏会把下拉压到 69px。 */
+html[data-skin="lines"] body .form-row:has(select) {
+  display: flex;
+  grid-template-columns: none;
+  align-items: center;
+  column-gap: 14px;
+}
+html[data-skin="lines"] body .form-row:has(select) > .control {
+  flex: 0 1 min(60%, 340px);
+  width: auto;
+  justify-content: flex-end;
+  min-width: 0;
+  margin-left: auto;
+}
+html[data-skin="lines"] body .form-row:has(select) > .control select {
+  width: 100%;
+  min-width: 0;
+}
+html[data-skin="lines"] body .form-row:has(select) > .row-hint {
+  flex: 1 1 100%;
+}
+
+/* 2. 未开启独立配置时的错误反馈：状态按钮沿用危险色抖动。 */
+#group-actions #independent-toggle.stateful-btn.shake {
+  animation: areply-shake 0.6s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+#group-actions #independent-toggle.stateful-btn.shake .stateful-icon {
+  color: var(--danger);
+}
+
+/* 3. 灵动皮肤细节润色：折叠卡悬停描边、开关悬停、主按钮光晕与列表条目反馈。 */
+html[data-skin="lingdong"] .fold-card:not(.is-popover-open):hover {
+  border-color: color-mix(in srgb, var(--primary) 22%, var(--border));
+}
+html[data-skin="lingdong"] .switch:hover .slider {
+  filter: brightness(1.03);
+}
+html[data-skin="lingdong"] .group-item:hover {
+  transform: translateY(-1px);
+}
+html[data-skin="lingdong"] .group-item {
+  transition: transform 0.15s var(--ease), background-color 0.15s var(--ease),
+    border-color 0.15s var(--ease), box-shadow 0.15s var(--ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #group-actions #independent-toggle.stateful-btn.shake {
+    animation: none;
+  }
+  html[data-skin="lingdong"] .group-item:hover {
+    transform: none;
+  }
+}
+
+/* 4. 滚动条与滚动渐隐（对齐模板设计）：主页面不显示滚动条；
+ *    灵动内部滚动条统一为 3px 圆角细条；线条皮肤由 admin.css 全部隐藏。 */
+html,
+body {
+  scrollbar-width: none;
+  scrollbar-gutter: auto;
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+#main-pane::-webkit-scrollbar {
+  width: 0 !important;
+  height: 0 !important;
+  display: none !important;
+}
+#main-pane {
+  scrollbar-width: none;
+}
+html[data-skin="lingdong"] *::-webkit-scrollbar {
+  width: 3px;
+  height: 3px;
+}
+html[data-skin="lingdong"] *::-webkit-scrollbar-track {
+  background: transparent;
+}
+html[data-skin="lingdong"] *::-webkit-scrollbar-thumb {
+  border: 0;
+  border-radius: 3px;
+  background: rgba(60, 60, 67, 0.32);
+}
+html[data-skin="lingdong"] *::-webkit-scrollbar-thumb:hover {
+  background: rgba(60, 60, 67, 0.46);
+}
+html[data-skin="lingdong"] body[data-theme="dark"] *::-webkit-scrollbar-thumb {
+  background: rgba(235, 235, 245, 0.38);
+}
+
+/* 列表滚动时上下淡入淡出：抽屉群列表与群配置列表（两套皮肤都生效）。 */
+.group-items-scroll.can-scroll-up,
+.drawer-groups.can-scroll-up {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 20px);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 20px);
+}
+.group-items-scroll.can-scroll-down,
+.drawer-groups.can-scroll-down {
+  -webkit-mask-image: linear-gradient(to top, transparent 0, #000 20px);
+  mask-image: linear-gradient(to top, transparent 0, #000 20px);
+}
+.group-items-scroll.can-scroll-up.can-scroll-down,
+.drawer-groups.can-scroll-up.can-scroll-down {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 20px,
+    #000 calc(100% - 20px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 20px,
+    #000 calc(100% - 20px),
+    transparent 100%
+  );
+}
+
+/* 5. UI45：滑块行、记忆卡片精简与灵动悬浮浮层适配。 */
+.form-row.row-range {
+  /* 不加 !important：条件行会用内联 display:none 隐藏，作者层 !important 会盖掉它。 */
+  display: flex;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 6px !important;
+}
+.form-row.row-range > label {
+  flex: none !important;
+  width: 100% !important;
+}
+.form-row.row-range > .control {
+  flex: none !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin-left: 0 !important;
+  justify-content: stretch !important;
+}
+.form-row.row-range > .control input[type="range"] {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.rag-table td[data-label="来源"],
+.rag-table th:nth-child(3) {
+  display: none !important;
+}
+.mem-detail-meta.mem-meta-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+}
+.mem-detail-body > .mem-role {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+html[data-skin="lingdong"] .collapse-popover.mem-popover {
+  max-height: 70vh;
+}
+html[data-skin="lingdong"] .collapse-popover.mem-popover {
+  overflow: hidden;
+  max-height: none;
+}
+html[data-skin="lingdong"] .mem-popover .collapse-scroll {
+  max-height: 70vh;
+}
+html[data-skin="lingdong"] .mem-popover .mem-pop-body {
+  max-height: none;
+  opacity: 1;
+  overflow: visible;
+  transform: none;
+  padding: 6px 18px 4px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+html[data-skin="lingdong"] .mem-popover .mem-detail-actions {
+  margin: 4px 0 2px;
+}
+.role-badge {
+  align-items: stretch !important;
+}
+.role-badge .pill {
+  height: auto !important;
+  align-self: stretch;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  flex: none;
+}
+.role-badge .role-id {
+  align-self: center;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+  padding: 3px 0;
+}
+html[data-skin="lingdong"] body .drawer-groups {
+  scrollbar-gutter: auto;
+}
+html[data-skin="lingdong"] body .drawer-groups::-webkit-scrollbar,
+html[data-skin="lingdong"] body .drawer-groups.is-scrolling::-webkit-scrollbar {
+  width: 3px !important;
+  height: 3px !important;
+}
+html[data-skin="lingdong"] body .drawer-groups::-webkit-scrollbar-thumb {
+  background: transparent !important;
+  transition: background 0.2s ease;
+}
+html[data-skin="lingdong"] body .drawer-groups.is-scrolling::-webkit-scrollbar-thumb {
+  background: #3c3c4352 !important;
+}
+html[data-skin="lingdong"] body[data-theme="dark"] .drawer-groups.is-scrolling::-webkit-scrollbar-thumb {
+  background: #ebebf561 !important;
+}
+html[data-skin="lingdong"][data-skin]::-webkit-scrollbar,
+html[data-skin="lingdong"][data-skin] body::-webkit-scrollbar,
+html[data-skin="lingdong"][data-skin] #main-pane::-webkit-scrollbar {
+  width: 0 !important;
+  height: 0 !important;
+  display: none !important;
+}
+body #view-rag .rag-table tbody tr.mem-row {
+  column-gap: 0 !important;
+}
+body #view-rag .rag-table tbody tr.mem-row td[data-label="时间"],
+body #view-rag .rag-table tbody tr.mem-row td[data-label="群范围"] {
+  font-family: inherit !important;
+  font-variant-numeric: tabular-nums !important;
+}
+body #view-rag .rag-table tbody tr.mem-row td[data-label="群范围"]:before {
+  content: "·" !important;
+  display: inline-block !important;
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: none;
+  font-family: Arial, "Helvetica Neue", sans-serif !important;
+  opacity: 0.7 !important;
+  vertical-align: baseline;
+  margin: 0 3px !important;
+}
+body #view-rag .rag-table tbody tr.mem-row td[data-label="群范围"],
+body #view-rag .rag-table tbody tr.mem-row td[data-label="时间"] {
+  gap: 0 !important;
+  column-gap: 0 !important;
+}
+html[data-skin="lines"] body .drawer-foot .drawer-dev,
+html[data-skin="lines"] body .drawer-foot .skin-btn {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  padding: 0;
+  gap: 0;
+  font-size: 0;
+  line-height: 0;
+  border-radius: 2px;
+}
+html[data-skin="lines"] body .drawer-foot .drawer-dev > .icon,
+html[data-skin="lines"] body .drawer-foot .skin-btn > .icon {
+  width: 15px;
+  height: 15px;
+}
+/* 7. 简化滑块（仅“灵动”界面）：轨道/胶囊拇指与简单位移按压动效，
+ *    不使用 canvas / WebGL 或玻璃折射渲染；仅拇指保留轻量 backdrop-filter 磨砂；
+ *    “线条”界面保持原有原生 range 样式：隐藏装饰层，让 input 露出并沿用 lines 样式。 */
+.rs-slider {
+  display: contents;
+}
+.rs-slider .rs-track,
+.rs-slider .rs-thumb-pos {
+  display: none;
+}
+
+/* 灵动配置行：标签与数值框同一行，滑块与说明在下方 */
+html[data-skin="lingdong"] .form-row.row-range {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "label value"
+    "slider slider"
+    "hint hint";
+  column-gap: 10px !important;
+  row-gap: 3px !important;
+  align-items: center !important;
+}
+html[data-skin="lingdong"] .form-row.row-range > label {
+  grid-area: label;
+  flex: initial !important;
+  width: auto !important;
+  min-width: 0;
+}
+html[data-skin="lingdong"] .form-row.row-range > .control {
+  display: contents;
+}
+html[data-skin="lingdong"] .form-row.row-range > .control > .rs-slider {
+  grid-area: slider;
+  width: 100%;
+  min-width: 0;
+}
+html[data-skin="lingdong"] .form-row.row-range > .control > .range-value,
+html[data-skin="lingdong"] .form-row.row-range > .control > .range-value.editing {
+  grid-area: value;
+  justify-self: end;
+  align-self: center;
+  width: 56px;
+  min-width: 56px;
+  padding: 0;
+  justify-content: center !important;
+  text-align: center !important;
+}
+html[data-skin="lingdong"] .form-row.row-range > .control > .range-value:not(.editing) {
+  padding: 3px 8px;
+}
+html[data-skin="lingdong"] .form-row.row-range > .control .range-value-input {
+  text-align: center !important;
+  justify-content: center !important;
+  padding: 0 6px;
+}
+html[data-skin="lingdong"] .form-row.row-range > .row-hint {
+  grid-area: hint;
+  margin-top: 0;
+}
+
+html[data-skin="lingdong"] .rs-slider {
+  --rs-track-h: 10px;
+  --rs-thumb-w: 44px;
+  --rs-thumb-half: 22px;
+  --rs-thumb-h: 24px;
+  --rs-track: #c6c5c9;
+  --rs-accent-1: #17a085;
+  --rs-accent-2: #0f5c4e;
+  position: relative;
+  display: block;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: calc(var(--rs-thumb-h) + 8px);
+  --pct: 0%;
+  --rs-thumb-x: 0px;
+}
+html[data-skin="lingdong"] body[data-theme="dark"] .rs-slider {
+  --rs-track: #34353b;
+  --rs-accent-1: #3fb99c;
+  --rs-accent-2: #1f7d69;
+}
+html[data-skin="lingdong"] .rs-slider[data-size="sm"] {
+  --rs-track-h: 8px;
+  --rs-thumb-w: 34px;
+  --rs-thumb-half: 17px;
+  --rs-thumb-h: 18px;
+}
+html[data-skin="lingdong"] .rs-slider[data-size="lg"] {
+  --rs-track-h: 14px;
+  --rs-thumb-w: 64px;
+  --rs-thumb-half: 32px;
+  --rs-thumb-h: 34px;
+}
+html[data-skin="lingdong"] .rs-slider[data-size="xl"] {
+  --rs-track-h: 20px;
+  --rs-thumb-w: 88px;
+  --rs-thumb-half: 44px;
+  --rs-thumb-h: 46px;
+}
+html[data-skin="lingdong"] .rs-slider .rs-track {
+  display: block;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: var(--rs-track-h);
+  transform: translateY(-50%);
+  border-radius: 999px;
+  background: var(--rs-track);
+  overflow: hidden;
+  pointer-events: none;
+}
+html[data-skin="lingdong"] .rs-slider .rs-fill {
+  display: block;
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: calc(var(--rs-thumb-half, 22px) + var(--rs-thumb-x, 0px));
+  height: auto;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--rs-accent-1) 0%, var(--rs-accent-2) 100%);
+  transition: none;
+  pointer-events: none;
+}
+html[data-skin="lingdong"] .rs-slider[data-at-min="true"] .rs-fill {
+  width: 0;
+}
+html[data-skin="lingdong"] .rs-slider .rs-thumb-pos {
+  display: block;
+  position: absolute;
+  left: calc(var(--rs-thumb-w) / 2);
+  right: calc(var(--rs-thumb-w) / 2);
+  top: 50%;
+  height: 0;
+  transform: translate3d(var(--rs-thumb-x, 0px), 0, 0);
+  transition: none;
+  pointer-events: none;
+}
+html[data-skin="lingdong"] .rs-slider .rs-thumb {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--rs-thumb-w);
+  height: var(--rs-thumb-h);
+  box-sizing: border-box;
+  border: 1px solid rgba(227, 227, 232, 0.6);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25), 0 6px 20px -6px rgba(16, 24, 40, 0.18);
+  -webkit-backdrop-filter: blur(11.2px) saturate(1.35);
+  backdrop-filter: blur(11.2px) saturate(1.35);
+  transform: translate(-50%, -50%) scale(1);
+  transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: none;
+}
+html[data-skin="lingdong"] .rs-slider input[type="range"].rs-input:active + .rs-track + .rs-thumb-pos .rs-thumb,
+html[data-skin="lingdong"] .rs-slider.is-pressed .rs-thumb {
+  transform: translate(-50%, -50%) scale(1.3, 1.24);
+}
+html[data-skin="lingdong"] .rs-slider input[type="range"].rs-input:focus-visible + .rs-track {
+  outline: 2px solid var(--rs-accent-1);
+  outline-offset: 4px;
+}
+html[data-skin="lingdong"] .rs-slider input[type="range"].rs-input:disabled ~ .rs-track,
+html[data-skin="lingdong"] .rs-slider input[type="range"].rs-input:disabled ~ .rs-thumb-pos {
+  opacity: 0.5;
+}
+html[data-skin="lingdong"] .rs-slider input[type="range"].rs-input {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  opacity: 0;
+  background: transparent;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+  touch-action: pan-y;
+  accent-color: transparent;
+  box-shadow: none;
+}
+html[data-skin="lingdong"] .rs-slider input[type="range"].rs-input:focus {
+  outline: none;
+}
+html[data-skin="lingdong"] .rs-slider input[type="range"].rs-input::-webkit-slider-runnable-track {
+  height: var(--rs-track-h);
+  border-radius: 999px;
+  background: transparent;
+}
+html[data-skin="lingdong"] .rs-slider input[type="range"].rs-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: var(--rs-thumb-w);
+  height: var(--rs-thumb-h);
+  margin-top: calc((var(--rs-track-h) - var(--rs-thumb-h)) / 2);
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: none;
+}
+html[data-skin="lingdong"] .rs-slider input[type="range"].rs-input::-moz-range-track {
+  height: var(--rs-track-h);
+  background: transparent;
+}
+html[data-skin="lingdong"] .rs-slider input[type="range"].rs-input::-moz-range-progress {
+  background: transparent;
+}
+html[data-skin="lingdong"] .rs-slider input[type="range"].rs-input::-moz-range-thumb {
+  width: var(--rs-thumb-w);
+  height: var(--rs-thumb-h);
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-skin="lingdong"] .rs-slider .rs-thumb {
+    transition: none;
+  }
+  html[data-skin="lingdong"] .rs-slider input[type="range"].rs-input:active + .rs-track + .rs-thumb-pos .rs-thumb,
+  html[data-skin="lingdong"] .rs-slider.is-pressed .rs-thumb {
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* 8. 详情页滚动条：与抽屉列表一致，静止时隐藏、滚动时显示 3px 细条 */
+html[data-skin="lingdong"] body .detail-body::-webkit-scrollbar {
+  width: 3px !important;
+  height: 3px !important;
+  display: block !important;
+}
+html[data-skin="lingdong"] body .detail-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+html[data-skin="lingdong"] body .detail-body::-webkit-scrollbar-thumb {
+  background: transparent !important;
+  transition: background 0.2s ease;
+}
+html[data-skin="lingdong"] body .detail-body.is-scrolling::-webkit-scrollbar-thumb {
+  background: rgba(60, 60, 67, 0.32) !important;
+}
+html[data-skin="lingdong"] body[data-theme="dark"] .detail-body.is-scrolling::-webkit-scrollbar-thumb {
+  background: rgba(235, 235, 245, 0.38) !important;
+}
+
+/* 9. 浮层通用：2.5px 灰色外框、层级高于顶栏/底部 Tab、最大高度与灵动一致；方块操作按钮 */
+body .collapse-popover {
+  border: 2.5px solid #8e8e93 !important;
+  box-sizing: border-box;
+}
+html[data-skin="lines"] body:has(.collapse-popover.is-open) .main-pane,
+html[data-skin="lingdong"] body:has(.collapse-popover.is-open) .main-pane {
+  z-index: auto !important;
+}
+html[data-skin="lines"] .collapse-popover,
+html[data-skin="lingdong"] .collapse-popover {
+  max-height: 50vh !important;
+}
+html[data-skin="lines"] .collapse-popover.mem-popover,
+html[data-skin="lingdong"] .collapse-popover.mem-popover {
+  max-height: 70vh !important;
+}
+html[data-skin="lines"] .mem-detail-actions .mem-action-group {
+  border-radius: 2px !important;
+  -webkit-clip-path: none !important;
+  clip-path: none !important;
+}
+html[data-skin="lines"] .mem-detail-actions .mem-action-group .action-segment,
+html[data-skin="lines"] .mem-detail-actions .mem-action-group .action-segment:first-child,
+html[data-skin="lines"] .mem-detail-actions .mem-action-group .action-segment:last-child {
+  border-radius: 0 !important;
+}
+
+/* 10. 记忆行打开详情浮层时的高亮（灵动 / 线条两皮肤、深浅主题通用）：
+      与 .mem-row.selected 一致的浅主色底与主色边框，不改变行布局、圆角或左色条宽度。 */
+body #view-rag .rag-table tbody tr.mem-row.mem-open,
+body #view-rag .rag-table tbody tr.mem-row.mem-open:hover {
+  background: var(--primary-weak) !important;
+  border-color: var(--primary) !important;
+}
