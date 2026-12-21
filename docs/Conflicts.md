@@ -5,7 +5,7 @@
 ![Gemini](https://badgen.net/badge/Gemini/Supported/9B72CB?style=classic&icon=https://upload.wikimedia.org/wikipedia/commons/1/1d/Google_Gemini_icon_2025.svg)
 ![DeepSeek](https://badgen.net/badge/DeepSeek/Supported/4D6BFE?style=classic&icon=https://cdn.simpleicons.org/deepseek/4D6BFE)
 
->本文示例插件由`Gemini`和`DeepSeek`提供，并不涵盖所有插件，在使用时仍需留意。实际是否冲突取决于对应插件的版本与实现，插件能力以各自仓库说明为准。
+>本文示例插件由 `Gemini` 和 `DeepSeek` 提供，并不涵盖所有插件，在使用时仍需留意。实际是否冲突取决于对应插件的版本与实现，插件能力以各自仓库说明为准。
 
 `Reply & Memory` 同时接管了**主动回复、群聊上下文与引用/@、长期记忆 RAG、用户屏蔽、联网搜索与图片理解**等能力。如果你同时开启了 AstrBot 内置的同类功能，或者装了功能重叠的第三方插件，容易出现重复注入上下文、双倍耗 token、重复发消息、指令撞车或标签异常。
 >Reply & Memory下文称本插件或R&M。
